@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pf-canvas: #F5F5F7;
+  --pf-surface: #FFFFFF;
+  --pf-text-primary: #1D1D1F;
+  --pf-text-secondary: #6E6E73;
+  --pf-border: #E5E5EA;
+  --pf-accent: #0A4DA2;
+  --pf-accent-hover: #083C7F;
+  --pf-success: #2E7D5B;
+  --pf-success-bg: #EBF5F0;
+  --pf-focus: #B26A00;
+  --pf-focus-bg: #FDF4E7;
+  --pf-info-bg: #EDF4FC;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--pf-text-primary);
+  color: var(--pf-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: inset-block-start 150ms ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+.mobile-nav-popover {
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-inline-end: 1rem;
+  inline-size: min(88dvw, 22rem);
+  max-block-size: calc(100dvh - 6rem);
+  margin: 0;
+}
+
+.mobile-nav-popover::backdrop {
+  background-color: rgba(29, 29, 31, 0.24);
+  backdrop-filter: blur(4px);
+}
+
+@layer base {
+  html {
+    background-color: #F5F5F7;
+    color: #1D1D1F;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F5F5F7;
+    color: #1D1D1F;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .apple-card {
+    @apply bg-white rounded-3xl border border-[#E5E5EA] shadow-apple;
+  }
+
+  .apple-card-sm {
+    @apply bg-white rounded-2xl border border-[#E5E5EA] shadow-apple;
+  }
+
+  .apple-input {
+    @apply w-full rounded-xl bg-[#F5F5F7]/80 border border-[#E5E5EA] px-4 py-3 text-[15px] text-[#1D1D1F] placeholder:text-[#86868B] transition-all duration-200 focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0A4DA2]/15 focus:border-[#0A4DA2];
+  }
+
+  .apple-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A4DA2] px-5 py-3 text-[15px] font-medium text-white shadow-sm transition-all duration-200 hover:bg-[#083C7F] active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .apple-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[14px] font-medium text-[#1D1D1F] border border-[#E5E5EA] shadow-sm transition-all duration-200 hover:bg-[#F5F5F7] active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #1D1D1F !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .apple-card,
+  .apple-card-sm {
+    box-shadow: none !important;
+    border: 1px solid #E5E5EA !important;
+    break-inside: avoid;
+  }
+}
