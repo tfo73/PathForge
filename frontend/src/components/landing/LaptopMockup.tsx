@@ -49,150 +49,170 @@ export function LaptopMockup() {
       </figcaption>
 
       <div aria-hidden="true" className="relative select-none">
-        {/* ================= MOBILE VIEW: Authentic iPhone Frame with Mobile Roadmap UI ================= */}
-        <div className="block md:hidden mx-auto w-full max-w-[310px]">
-          <div className="relative rounded-[44px] p-[3px] bg-[linear-gradient(160deg,#D6D8DF_0%,#8E929B_45%,#4A4D55_100%)] shadow-[0_28px_60px_-14px_rgba(29,29,31,0.38)]">
+        {/* ================= MOBILE VIEW: Authentic Tall iPhone Frame with Mobile Roadmap UI ================= */}
+        <div className="block md:hidden mx-auto w-full max-w-[295px]">
+          <div className="relative rounded-[48px] p-[3px] bg-[linear-gradient(160deg,#D6D8DF_0%,#8E929B_45%,#4A4D55_100%)] shadow-[0_28px_60px_-14px_rgba(29,29,31,0.38)]">
             {/* Dark Glass Front Bezel */}
-            <div className="relative rounded-[41px] bg-[#0B0C0F] p-[10px]">
+            <div className="relative rounded-[45px] bg-[#0B0C0F] p-[10px]">
               {/* Dynamic Island */}
               <div className="absolute left-1/2 top-[18px] z-20 flex h-[20px] w-[86px] -translate-x-1/2 items-center justify-end px-2.5 rounded-full bg-[#0B0C0F]">
                 <span className="h-[6px] w-[6px] rounded-full bg-[#1F2937] ring-1 ring-white/10" />
               </div>
 
-              {/* Inner Mobile Retina Screen */}
-              <div className="relative overflow-hidden rounded-[32px] bg-[#F5F5F7] text-[#1D1D1F] pt-9 pb-3 px-3 space-y-2.5">
-                {/* Mobile Role Title & Progress */}
-                <div className="flex items-center justify-between gap-2 pt-1">
-                  <p className="text-[12.5px] font-semibold tracking-tight text-[#1D1D1F] truncate">
-                    Junior Backend Developer
-                  </p>
-                  <span className="text-[9px] font-medium text-[#6E6E73] shrink-0">
-                    3/7 Gün
-                  </span>
-                </div>
-
-                {/* Mobile 2-Column Compact Metrics */}
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-2xl border border-[#E5E5EA] bg-white p-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[8.5px] font-medium text-[#6E6E73]">
-                        CV Uyum Skoru
-                      </span>
-                      <Target className="h-3 w-3 text-[#0A4DA2]" />
-                    </div>
-                    <div className="mt-1 flex items-baseline gap-1">
-                      <span className="text-[18px] font-semibold text-[#1D1D1F] leading-none">
-                        %74
-                      </span>
-                      <span className="rounded-full bg-[#EBF5F0] px-1.5 py-0.5 text-[7.5px] font-semibold text-[#2E7D5B]">
-                        +18
-                      </span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F5F5F7]">
-                      <div className="h-full w-[74%] rounded-full bg-[#0A4DA2]" />
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl border border-[#E5E5EA] bg-white p-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[8.5px] font-medium text-[#6E6E73]">
-                        İlana Hazırlık
-                      </span>
-                      <CalendarCheck2 className="h-3 w-3 text-[#2E7D5B]" />
-                    </div>
-                    <div className="mt-1 flex items-baseline gap-1">
-                      <span className="text-[18px] font-semibold text-[#2E7D5B] leading-none">
-                        %78
-                      </span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E5EA]">
-                      <div className="h-full w-[78%] rounded-full bg-[#2E7D5B]" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Mobile Vertical-Oval Day Selector */}
-                <div className="flex items-center justify-center gap-1.5 py-0.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73]">
-                    <ChevronLeft className="h-3 w-3" />
-                  </span>
-                  {MOCK_DAYS.slice(0, 5).map((d) => (
-                    <span
-                      key={d.num}
-                      className={`flex flex-col items-center justify-center w-7 h-9 rounded-full text-[10px] font-bold leading-none ${
-                        d.active
-                          ? "bg-[#0A4DA2] text-white shadow-sm"
-                          : d.done
-                          ? "bg-[#EBF5F0] text-[#2E7D5B] border border-[#2E7D5B]/30"
-                          : "bg-white text-[#6E6E73] border border-[#E5E5EA]"
-                      }`}
-                    >
-                      {d.done && <Check className="h-2 w-2 mb-0.5" strokeWidth={3} />}
-                      <span>{d.num}.</span>
+              {/* Inner Tall Mobile Retina Screen (Realistic 9:19.5 Proportions) */}
+              <div className="relative overflow-hidden rounded-[36px] bg-[#F5F5F7] text-[#1D1D1F] min-h-[585px] flex flex-col justify-between pt-10 pb-3 px-3.5">
+                <div className="space-y-3">
+                  {/* Mobile Role Title & Progress */}
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <p className="text-[13px] font-semibold tracking-tight text-[#1D1D1F] truncate">
+                      Junior Backend Developer
+                    </p>
+                    <span className="text-[9.5px] font-medium text-[#6E6E73] shrink-0">
+                      3/7 Gün
                     </span>
-                  ))}
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73]">
-                    <ChevronRight className="h-3 w-3" />
-                  </span>
-                </div>
+                  </div>
 
-                {/* Mobile Active Day Card */}
-                <div className="rounded-2xl border border-[#E5E5EA] bg-white p-3 shadow-sm space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 text-[8px] text-[#6E6E73]">
-                        <span className="font-semibold uppercase">GÜN 4</span>
-                        <span className="inline-flex items-center gap-0.5">
-                          <Clock className="h-2.5 w-2.5" />
-                          120 dk
+                  {/* Mobile 2-Column Compact Metrics */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-2xl border border-[#E5E5EA] bg-white p-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[8.5px] font-medium text-[#6E6E73]">
+                          CV Uyum Skoru
+                        </span>
+                        <Target className="h-3 w-3 text-[#0A4DA2]" />
+                      </div>
+                      <div className="mt-1.5 flex items-baseline gap-1">
+                        <span className="text-[19px] font-semibold text-[#1D1D1F] leading-none">
+                          %74
+                        </span>
+                        <span className="rounded-full bg-[#EBF5F0] px-1.5 py-0.5 text-[7.5px] font-semibold text-[#2E7D5B]">
+                          +18
                         </span>
                       </div>
-                      <p className="text-[11px] font-semibold text-[#1D1D1F] truncate">
-                        FastAPI &amp; PostgreSQL
-                      </p>
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#F5F5F7]">
+                        <div className="h-full w-[74%] rounded-full bg-[#0A4DA2]" />
+                      </div>
                     </div>
-                    <span className="text-[8.5px] font-medium text-[#6E6E73] shrink-0">
-                      2/3
-                    </span>
+
+                    <div className="rounded-2xl border border-[#E5E5EA] bg-white p-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[8.5px] font-medium text-[#6E6E73]">
+                          İlana Hazırlık
+                        </span>
+                        <CalendarCheck2 className="h-3 w-3 text-[#2E7D5B]" />
+                      </div>
+                      <div className="mt-1.5 flex items-baseline gap-1">
+                        <span className="text-[19px] font-semibold text-[#2E7D5B] leading-none">
+                          %78
+                        </span>
+                      </div>
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E5EA]">
+                        <div className="h-full w-[78%] rounded-full bg-[#2E7D5B]" />
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="space-y-1.5">
-                    {MOCK_TASKS.map((t, idx) => (
-                      <div
-                        key={idx}
-                        className={`flex items-start gap-2 rounded-xl border px-2.5 py-1.5 text-[9px] leading-snug ${
-                          t.done
-                            ? "bg-[#EBF5F0]/60 border-[#2E7D5B]/25 text-[#6E6E73] line-through"
-                            : "bg-[#F5F5F7]/65 border-[#E5E5EA] text-[#1D1D1F]"
+                  {/* Mobile Vertical-Oval Day Selector */}
+                  <div className="flex items-center justify-center gap-1.5 py-0.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73]">
+                      <ChevronLeft className="h-3 w-3" />
+                    </span>
+                    {MOCK_DAYS.slice(0, 5).map((d) => (
+                      <span
+                        key={d.num}
+                        className={`flex flex-col items-center justify-center w-7 h-9 rounded-full text-[10px] font-bold leading-none ${
+                          d.active
+                            ? "bg-[#0A4DA2] text-white shadow-sm"
+                            : d.done
+                            ? "bg-[#EBF5F0] text-[#2E7D5B] border border-[#2E7D5B]/30"
+                            : "bg-white text-[#6E6E73] border border-[#E5E5EA]"
                         }`}
                       >
-                        <span
-                          className={`mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
-                            t.done
-                              ? "bg-[#2E7D5B] border-[#2E7D5B] text-white"
-                              : "bg-white border-[#C7C7CC]"
-                          }`}
-                        >
-                          {t.done && <Check className="h-2 w-2" strokeWidth={3} />}
-                        </span>
-                        <span>{t.text}</span>
-                      </div>
+                        {d.done && <Check className="h-2 w-2 mb-0.5" strokeWidth={3} />}
+                        <span>{d.num}.</span>
+                      </span>
                     ))}
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73]">
+                      <ChevronRight className="h-3 w-3" />
+                    </span>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="inline-flex items-center gap-1 rounded-xl border border-[#E5E5EA] bg-[#EDF4FC]/70 px-2.5 py-1.5 text-[8.5px] font-medium text-[#0A4DA2] truncate">
-                      <BookOpen className="h-2.5 w-2.5 shrink-0" />
-                      FastAPI Docs
-                    </span>
-                    <span className="inline-flex items-center rounded-xl bg-[#0A4DA2] px-3 py-1.5 text-[9px] font-semibold text-white shrink-0">
-                      Günü Tamamla
-                    </span>
+                  {/* Mobile Stacked Active Day Card */}
+                  <div className="flex flex-col items-center">
+                    <div className="w-[92%] rounded-t-xl border border-b-0 border-[#E5E5EA] bg-[#EFEFF2] px-3 py-1.5 flex items-center justify-between text-[8.5px] text-[#6E6E73]">
+                      <span className="truncate font-medium">3. Gün — SQL &amp; İndeksleme</span>
+                      <span>Önceki</span>
+                    </div>
+
+                    <div className="w-full rounded-2xl border border-[#E5E5EA] bg-white p-3 shadow-sm space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 text-[8px] text-[#6E6E73]">
+                            <span className="font-semibold uppercase">GÜN 4</span>
+                            <span className="inline-flex items-center gap-0.5">
+                              <Clock className="h-2.5 w-2.5" />
+                              120 dk
+                            </span>
+                          </div>
+                          <p className="text-[11.5px] font-semibold text-[#1D1D1F] truncate">
+                            FastAPI &amp; PostgreSQL
+                          </p>
+                        </div>
+                        <span className="text-[8.5px] font-medium text-[#6E6E73] shrink-0">
+                          2/3
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        {MOCK_TASKS.map((t, idx) => (
+                          <div
+                            key={idx}
+                            className={`flex items-start gap-2 rounded-xl border px-2.5 py-2 text-[9px] leading-snug ${
+                              t.done
+                                ? "bg-[#EBF5F0]/60 border-[#2E7D5B]/25 text-[#6E6E73] line-through"
+                                : "bg-[#F5F5F7]/65 border-[#E5E5EA] text-[#1D1D1F]"
+                            }`}
+                          >
+                            <span
+                              className={`mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
+                                t.done
+                                  ? "bg-[#2E7D5B] border-[#2E7D5B] text-white"
+                                  : "bg-white border-[#C7C7CC]"
+                              }`}
+                            >
+                              {t.done && <Check className="h-2 w-2" strokeWidth={3} />}
+                            </span>
+                            <span>{t.text}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <span className="inline-flex items-center gap-1 rounded-xl border border-[#E5E5EA] bg-[#EDF4FC]/70 px-2.5 py-1.5 text-[8.5px] font-medium text-[#0A4DA2] truncate">
+                          <BookOpen className="h-2.5 w-2.5 shrink-0" />
+                          FastAPI Docs
+                        </span>
+                        <span className="inline-flex items-center rounded-xl bg-[#0A4DA2] px-3 py-1.5 text-[9px] font-semibold text-white shrink-0">
+                          Günü Tamamla
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="w-[92%] rounded-b-xl border border-t-0 border-[#E5E5EA] bg-[#EFEFF2] px-3 py-1.5 flex items-center justify-between text-[8.5px] text-[#6E6E73]">
+                      <span className="truncate font-medium">5. Gün — Docker &amp; Test</span>
+                      <span>Sonraki</span>
+                    </div>
+                  </div>
+
+                  {/* Mobile Bottom Interview CTA Pill */}
+                  <div className="rounded-2xl bg-[#0A4DA2] px-3.5 py-2.5 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-white shadow-sm">
+                    <MessageSquareCode className="h-3.5 w-3.5" />
+                    <span>Adaptif Mülakata Başla</span>
                   </div>
                 </div>
 
                 {/* iOS Home Indicator */}
-                <div className="pt-1 flex justify-center">
+                <div className="pt-3 flex justify-center">
                   <span className="h-[4px] w-24 rounded-full bg-[#1D1D1F]/25" />
                 </div>
               </div>

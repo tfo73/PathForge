@@ -52,13 +52,16 @@ export default function RoadmapDayStack({
   const hasInteractedRef = useRef(false);
 
   useEffect(() => {
-    // Only scroll the pill strip horizontally after user interacts — never yank the page down on initial load!
+    // Only center the active day pill inside the top strip when the active day changes after user interaction
     if (!hasInteractedRef.current) return;
     const activePill = pillRefs.current[safeIndex];
     const strip = stripRef.current;
     if (activePill && strip) {
-      const targetLeft =
-        activePill.offsetLeft - strip.clientWidth / 2 + activePill.clientWidth / 2;
+      const stripRect = strip.getBoundingClientRect();
+      const pillRect = activePill.getBoundingClientRect();
+      const pillCenterRelativeToStrip =
+        pillRect.left - stripRect.left + strip.scrollLeft + pillRect.width / 2;
+      const targetLeft = pillCenterRelativeToStrip - strip.clientWidth / 2;
       strip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
     }
   }, [safeIndex]);
@@ -119,13 +122,9 @@ export default function RoadmapDayStack({
         <div className="inline-flex items-center justify-center gap-2 max-w-full">
           <button
             type="button"
-            onClick={() => {
-              scrollStripBy(-220);
-              if (safeIndex > 0) goToIndex(safeIndex - 1);
-            }}
-            disabled={safeIndex === 0}
-            aria-label="Sola kaydır / Önceki gün"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73] hover:text-[#1D1D1F] hover:border-[#C7C7CC] disabled:opacity-35 transition-colors shadow-xs"
+            onClick={() => scrollStripBy(-200)}
+            aria-label="Gün şeridini sola kaydır"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73] hover:text-[#1D1D1F] hover:border-[#C7C7CC] transition-colors shadow-xs"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -175,13 +174,9 @@ export default function RoadmapDayStack({
 
           <button
             type="button"
-            onClick={() => {
-              scrollStripBy(220);
-              if (safeIndex < days.length - 1) goToIndex(safeIndex + 1);
-            }}
-            disabled={safeIndex === days.length - 1}
-            aria-label="Sağa kaydır / Sonraki gün"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73] hover:text-[#1D1D1F] hover:border-[#C7C7CC] disabled:opacity-35 transition-colors shadow-xs"
+            onClick={() => scrollStripBy(200)}
+            aria-label="Gün şeridini sağa kaydır"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73] hover:text-[#1D1D1F] hover:border-[#C7C7CC] transition-colors shadow-xs"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
