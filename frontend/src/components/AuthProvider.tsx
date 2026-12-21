@@ -23,6 +23,62 @@ import {
 import { getSupabaseClient, isSupabaseEnabled } from "@/lib/supabase";
 import { migrateGuestPlansToCloud } from "@/lib/cloudSync";
 
+// Common 10-minute / disposable email providers blocked at signup
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  "10minutemail.com",
+  "10minutemail.net",
+  "10minmail.com",
+  "tempmail.com",
+  "temp-mail.org",
+  "temp-mail.io",
+  "guerrillamail.com",
+  "guerrillamail.net",
+  "guerrillamail.org",
+  "sharklasers.com",
+  "mailinator.com",
+  "yopmail.com",
+  "yopmail.fr",
+  "yopmail.net",
+  "trashmail.com",
+  "trashmail.net",
+  "getnada.com",
+  "nada.email",
+  "mohmal.com",
+  "dispostable.com",
+  "fakeinbox.com",
+  "maildrop.cc",
+  "throwawaymail.com",
+  "mintemail.com",
+  "emailondeck.com",
+  "tempail.com",
+  "tmpmail.org",
+  "tmpmail.net",
+  "moakt.com",
+  "dropmail.me",
+  "mailnesia.com",
+  "inboxbear.com",
+  "burnermail.io",
+  "mytemp.email",
+  "tmailor.com",
+  "crazymailing.com",
+]);
+
+function validateSignupEmail(rawEmail: string): string | null {
+  const cleaned = rawEmail.trim().toLowerCase();
+  const match = cleaned.match(/^[^\s@]+@([a-z0-9.-]+\.[a-z]{2,})$/);
+  if (!match) {
+    return "Lütfen geçerli bir e-posta adresi gir.";
+  }
+  const domain = match[1];
+  if (
+    DISPOSABLE_EMAIL_DOMAINS.has(domain) ||
+    Array.from(DISPOSABLE_EMAIL_DOMAINS).some((d) => domain.endsWith(`.${d}`))
+  ) {
+    return "Geçici (10 dakikalık) e-posta adresleri kabul edilmiyor. Lütfen kişisel veya kurumsal gerçek bir e-posta adresi kullan.";
+  }
+  return null;
+}
+
 interface AuthContextValue {
   user: User | null;
   loading: boolean;
@@ -143,6 +199,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setPassword("");
         setModalOpen(false);
       } else {
+        const emailValidationError = validateSignupEmail(email);
+        if (emailValidationError) {
+          setAuthError(emailValidationError);
+          return;
+        }
         if (password.length < 6) {
           setAuthError("Şifren en az 6 karakter olmalıdır.");
           return;
@@ -155,7 +216,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           },
         });
         if (error) {
-          setAuthError(error.message);
+          const msg = error.message.toLowerCase();
+          if (msg.includes("invalid") && msg.includes("email")) {
+            setAuthError(
+              "Bu e-posta adresi Supabase tarafından geçersiz veya test adresi olarak reddedildi. Lütfen gerçek bir e-posta adresi kullan."
+            );
+          } else if (msg.includes("rate limit")) {
+            setAuthError(
+              "E-posta gönderim limiti aşıldı (Supabase ücretsiz dahili SMTP saatlik limiti). Bir süre bekle veya Supabase panelinden 'Confirm email' ayarını kapat / özel SMTP bağla."
+            );
+          } else if (msg.includes("already registered")) {
+            setAuthError("Bu e-posta adresiyle zaten bir hesap mevcut. Giriş Yap sekmesini kullanabilirsin.");
+          } else {
+            setAuthError(error.message);
+          }
           return;
         }
         if (data.session && data.user) {
