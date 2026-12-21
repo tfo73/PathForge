@@ -361,7 +361,7 @@ export default function InterviewRoomPage() {
       />
 
       {interview && interview.status === "active" && interviewMode === "text" && (
-        <div className="sticky top-16 z-30 border-b border-[#E5E5EA] bg-[#F5F5F7]/90 backdrop-blur-md">
+        <div className="sticky top-20 z-30 border-b border-[#E5E5EA] bg-[#F5F5F7]/90 backdrop-blur-md">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px]">
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#E5E5EA] px-2.5 py-1 font-semibold text-[#1D1D1F]">
