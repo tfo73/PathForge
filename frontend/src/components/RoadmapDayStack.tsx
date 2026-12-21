@@ -154,7 +154,7 @@ export default function RoadmapDayStack({
                       goToIndex(idx);
                     }}
                     title={`${d.day_number}. Gün — ${d.topic}`}
-                    className={`shrink-0 flex flex-col items-center justify-center w-10 h-12 rounded-full text-[14.5px] font-bold leading-none transition-all ${
+                    className={`relative shrink-0 flex items-center justify-center w-11 h-[56px] rounded-full text-[15px] font-bold leading-none transition-all ${
                       isCurrent
                         ? "bg-[#0A4DA2] text-white shadow-sm scale-[1.04]"
                         : d.is_completed
@@ -163,7 +163,10 @@ export default function RoadmapDayStack({
                     }`}
                   >
                     {d.is_completed && !isCurrent && (
-                      <Check className="h-2.5 w-2.5 mb-0.5" strokeWidth={2.5} />
+                      <Check
+                        className="absolute top-1.5 left-1/2 -translate-x-1/2 h-2.5 w-2.5"
+                        strokeWidth={2.75}
+                      />
                     )}
                     <span>{d.day_number}.</span>
                   </button>
