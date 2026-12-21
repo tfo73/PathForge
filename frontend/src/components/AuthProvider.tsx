@@ -228,16 +228,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     const sb = getSupabaseClient();
-    if (!sb) return;
     setSigningOut(true);
-    try {
-      clearActiveCloudUser();
-      await sb.auth.signOut();
-      setUser(null);
-      router.push("/");
-    } finally {
-      window.setTimeout(() => setSigningOut(false), 600);
+    clearActiveCloudUser();
+    setCloudPlans([]);
+    setUser(null);
+    // Navigate immediately to Landing Page (/) without waiting for network roundtrip
+    router.replace("/");
+    if (sb) {
+      sb.auth.signOut().catch(() => {});
     }
+    window.setTimeout(() => setSigningOut(false), 1500);
   }, [router]);
 
   const handleGoogleSignIn = useCallback(async () => {
