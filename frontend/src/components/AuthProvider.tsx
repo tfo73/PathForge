@@ -23,7 +23,7 @@ import {
   Cloud,
 } from "lucide-react";
 import { getSupabaseClient, isSupabaseEnabled } from "@/lib/supabase";
-import { migrateGuestPlansToCloud } from "@/lib/cloudSync";
+import { clearActiveCloudUser, markActiveCloudUser } from "@/lib/cloudSync";
 
 // Common 10-minute / disposable email providers blocked at signup
 const DISPOSABLE_EMAIL_DOMAINS = new Set([
@@ -155,7 +155,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(nextUser);
       setLoading(false);
       if (event === "SIGNED_IN" && nextUser) {
-        void migrateGuestPlansToCloud(nextUser.id);
+        markActiveCloudUser(nextUser.id);
+      } else if (event === "SIGNED_OUT") {
+        clearActiveCloudUser();
       }
     });
 
@@ -195,6 +197,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!sb) return;
     setSigningOut(true);
     try {
+      clearActiveCloudUser();
       await sb.auth.signOut();
       setUser(null);
       router.push("/");
@@ -236,8 +239,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function finalizeAuthSuccess(signedInUser: User) {
+    markActiveCloudUser(signedInUser.id);
     setUser(signedInUser);
-    await migrateGuestPlansToCloud(signedInUser.id);
 
     const targetRedirect = redirectToRef.current;
     const successCb = onSuccessRef.current;

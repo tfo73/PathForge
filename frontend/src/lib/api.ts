@@ -391,3 +391,33 @@ export function getInterviewIdForPlan(planId: string): string | null {
     return null;
   }
 }
+
+export function clearLocalUserData(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(PLANS_STORAGE_KEY);
+    window.localStorage.removeItem(INTERVIEW_MAP_KEY);
+    const localKeys: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && k.startsWith("pathforge_tasks_")) {
+        localKeys.push(k);
+      }
+    }
+    for (const k of localKeys) {
+      window.localStorage.removeItem(k);
+    }
+    const sessionKeys: string[] = [];
+    for (let i = 0; i < window.sessionStorage.length; i++) {
+      const k = window.sessionStorage.key(i);
+      if (k && k.startsWith("pathforge_plan_cache_")) {
+        sessionKeys.push(k);
+      }
+    }
+    for (const k of sessionKeys) {
+      window.sessionStorage.removeItem(k);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}

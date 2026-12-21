@@ -3,8 +3,18 @@
     {
       "id": "python",
       "name": "Python",
-      "aliases": ["python", "python3", "py", "scripting"],
-      "domains": ["backend", "data", "ai", "automation"],
+      "aliases": [
+        "python",
+        "python3",
+        "py",
+        "scripting"
+      ],
+      "domains": [
+        "backend",
+        "data",
+        "ai",
+        "automation"
+      ],
       "resources": [
         {
           "title": "Python Resmi Dokümantasyon & Tutorial",
@@ -25,8 +35,18 @@
     {
       "id": "fastapi",
       "name": "FastAPI",
-      "aliases": ["fastapi", "fast api", "pydantic", "uvicorn", "asgi"],
-      "domains": ["backend", "api", "python"],
+      "aliases": [
+        "fastapi",
+        "fast api",
+        "pydantic",
+        "uvicorn",
+        "asgi"
+      ],
+      "domains": [
+        "backend",
+        "api",
+        "python"
+      ],
       "resources": [
         {
           "title": "FastAPI Resmi Kullanıcı Rehberi",
@@ -47,8 +67,15 @@
     {
       "id": "django",
       "name": "Django",
-      "aliases": ["django", "drf", "django rest framework"],
-      "domains": ["backend", "python"],
+      "aliases": [
+        "django",
+        "drf",
+        "django rest framework"
+      ],
+      "domains": [
+        "backend",
+        "python"
+      ],
       "resources": [
         {
           "title": "Django Resmi Başlangıç Eğitimi",
@@ -69,8 +96,19 @@
     {
       "id": "nodejs",
       "name": "Node.js & Express",
-      "aliases": ["node", "node.js", "nodejs", "express", "expressjs", "nestjs"],
-      "domains": ["backend", "fullstack", "javascript"],
+      "aliases": [
+        "node",
+        "node.js",
+        "nodejs",
+        "express",
+        "expressjs",
+        "nestjs"
+      ],
+      "domains": [
+        "backend",
+        "fullstack",
+        "javascript"
+      ],
       "resources": [
         {
           "title": "Node.js Resmi Öğrenme Rehberi",
@@ -91,8 +129,19 @@
     {
       "id": "java_spring",
       "name": "Java & Spring Boot",
-      "aliases": ["java", "spring", "spring boot", "springboot", "hibernate", "jpa", "maven"],
-      "domains": ["backend", "enterprise"],
+      "aliases": [
+        "java",
+        "spring",
+        "spring boot",
+        "springboot",
+        "hibernate",
+        "jpa",
+        "maven"
+      ],
+      "domains": [
+        "backend",
+        "enterprise"
+      ],
       "resources": [
         {
           "title": "Spring Boot Resmi Guides (RESTful Web Service)",
@@ -113,8 +162,17 @@
     {
       "id": "golang",
       "name": "Go (Golang)",
-      "aliases": ["go", "golang", "gin", "goroutines"],
-      "domains": ["backend", "cloud", "systems"],
+      "aliases": [
+        "go",
+        "golang",
+        "gin",
+        "goroutines"
+      ],
+      "domains": [
+        "backend",
+        "cloud",
+        "systems"
+      ],
       "resources": [
         {
           "title": "A Tour of Go (İnteraktif Resmi Eğitim)",
@@ -135,8 +193,19 @@
     {
       "id": "dotnet",
       "name": "C# & ASP.NET Core",
-      "aliases": ["c#", "csharp", ".net", "dotnet", "asp.net", "aspnet", "entity framework"],
-      "domains": ["backend", "enterprise"],
+      "aliases": [
+        "c#",
+        "csharp",
+        ".net",
+        "dotnet",
+        "asp.net",
+        "aspnet",
+        "entity framework"
+      ],
+      "domains": [
+        "backend",
+        "enterprise"
+      ],
       "resources": [
         {
           "title": "Microsoft Learn: ASP.NET Core Web API",
@@ -150,8 +219,21 @@
     {
       "id": "rest_api",
       "name": "RESTful API Tasarımı & HTTP",
-      "aliases": ["rest", "restful", "rest api", "api design", "http", "openapi", "swagger", "graphql", "web api"],
-      "domains": ["backend", "fullstack"],
+      "aliases": [
+        "rest",
+        "restful",
+        "rest api",
+        "api design",
+        "http",
+        "openapi",
+        "swagger",
+        "graphql",
+        "web api"
+      ],
+      "domains": [
+        "backend",
+        "fullstack"
+      ],
       "resources": [
         {
           "title": "MDN Web Docs: HTTP Protokolü Genel Bakış",
@@ -172,8 +254,25 @@
     {
       "id": "auth_security",
       "name": "Kimlik Doğrulama (JWT, OAuth2) & API Güvenliği",
-      "aliases": ["jwt", "oauth", "oauth2", "authentication", "authorization", "auth", "rbac", "security", "owasp", "cors", "csrf", "xss"],
-      "domains": ["backend", "security", "fullstack"],
+      "aliases": [
+        "jwt",
+        "oauth",
+        "oauth2",
+        "authentication",
+        "authorization",
+        "auth",
+        "rbac",
+        "security",
+        "owasp",
+        "cors",
+        "csrf",
+        "xss"
+      ],
+      "domains": [
+        "backend",
+        "security",
+        "fullstack"
+      ],
       "resources": [
         {
           "title": "OWASP API Security Top 10",
@@ -194,8 +293,24 @@
     {
       "id": "postgresql_sql",
       "name": "PostgreSQL & İleri SQL / İndeksleme",
-      "aliases": ["sql", "postgresql", "postgres", "mysql", "relational database", "rdbms", "indexing", "query optimization", "database design", "sqlite", "normalization"],
-      "domains": ["backend", "data", "fullstack"],
+      "aliases": [
+        "sql",
+        "postgresql",
+        "postgres",
+        "mysql",
+        "relational database",
+        "rdbms",
+        "indexing",
+        "query optimization",
+        "database design",
+        "sqlite",
+        "normalization"
+      ],
+      "domains": [
+        "backend",
+        "data",
+        "fullstack"
+      ],
       "resources": [
         {
           "title": "PostgreSQL Resmi Tutorial & Dokümantasyonu",
@@ -223,8 +338,17 @@
     {
       "id": "nosql_mongodb",
       "name": "MongoDB & NoSQL Veri Modelleme",
-      "aliases": ["mongodb", "mongo", "nosql", "dynamodb", "firestore"],
-      "domains": ["backend", "fullstack"],
+      "aliases": [
+        "mongodb",
+        "mongo",
+        "nosql",
+        "dynamodb",
+        "firestore"
+      ],
+      "domains": [
+        "backend",
+        "fullstack"
+      ],
       "resources": [
         {
           "title": "MongoDB University Ücretsiz Geliştirici Kursları",
@@ -238,8 +362,18 @@
     {
       "id": "redis_caching",
       "name": "Redis & Caching Stratejileri",
-      "aliases": ["redis", "cache", "caching", "memcached", "rate limiting", "in-memory"],
-      "domains": ["backend", "system_design"],
+      "aliases": [
+        "redis",
+        "cache",
+        "caching",
+        "memcached",
+        "rate limiting",
+        "in-memory"
+      ],
+      "domains": [
+        "backend",
+        "system_design"
+      ],
       "resources": [
         {
           "title": "Redis Resmi Geliştirici Dokümantasyonu",
@@ -260,8 +394,22 @@
     {
       "id": "messaging_queues",
       "name": "Mesaj Kuyrukları (RabbitMQ / Kafka) & Asenkron Mimari",
-      "aliases": ["kafka", "rabbitmq", "celery", "message queue", "event-driven", "async", "pub/sub", "eda", "sqs"],
-      "domains": ["backend", "system_design", "data"],
+      "aliases": [
+        "kafka",
+        "rabbitmq",
+        "celery",
+        "message queue",
+        "event-driven",
+        "async",
+        "pub/sub",
+        "eda",
+        "sqs"
+      ],
+      "domains": [
+        "backend",
+        "system_design",
+        "data"
+      ],
       "resources": [
         {
           "title": "RabbitMQ Resmi Tutorial Serisi",
@@ -282,8 +430,20 @@
     {
       "id": "docker",
       "name": "Docker & Konteynerleştirme",
-      "aliases": ["docker", "docker-compose", "dockerfile", "container", "containers", "containerization"],
-      "domains": ["devops", "backend", "cloud", "fullstack"],
+      "aliases": [
+        "docker",
+        "docker-compose",
+        "dockerfile",
+        "container",
+        "containers",
+        "containerization"
+      ],
+      "domains": [
+        "devops",
+        "backend",
+        "cloud",
+        "fullstack"
+      ],
       "resources": [
         {
           "title": "Docker Resmi Başlangıç & Dockerfile Rehberi",
@@ -304,8 +464,18 @@
     {
       "id": "kubernetes",
       "name": "Kubernetes & Orkestrasyon",
-      "aliases": ["kubernetes", "k8s", "helm", "eks", "gke", "orchestration"],
-      "domains": ["devops", "cloud"],
+      "aliases": [
+        "kubernetes",
+        "k8s",
+        "helm",
+        "eks",
+        "gke",
+        "orchestration"
+      ],
+      "domains": [
+        "devops",
+        "cloud"
+      ],
       "resources": [
         {
           "title": "Kubernetes Resmi İnteraktif Eğitimleri",
@@ -319,8 +489,21 @@
     {
       "id": "cicd_github_actions",
       "name": "CI/CD & GitHub Actions",
-      "aliases": ["ci/cd", "cicd", "github actions", "gitlab ci", "jenkins", "pipeline", "deployment", "devops"],
-      "domains": ["devops", "backend", "fullstack"],
+      "aliases": [
+        "ci/cd",
+        "cicd",
+        "github actions",
+        "gitlab ci",
+        "jenkins",
+        "pipeline",
+        "deployment",
+        "devops"
+      ],
+      "domains": [
+        "devops",
+        "backend",
+        "fullstack"
+      ],
       "resources": [
         {
           "title": "GitHub Actions Resmi Quickstart Rehberi",
@@ -334,8 +517,18 @@
     {
       "id": "git_github",
       "name": "Git & İş Akışları",
-      "aliases": ["git", "github", "version control", "branching", "pull request"],
-      "domains": ["fundamentals", "backend", "frontend"],
+      "aliases": [
+        "git",
+        "github",
+        "version control",
+        "branching",
+        "pull request"
+      ],
+      "domains": [
+        "fundamentals",
+        "backend",
+        "frontend"
+      ],
       "resources": [
         {
           "title": "Pro Git Resmi Kitabı (Ücretsiz)",
@@ -356,8 +549,21 @@
     {
       "id": "linux_nginx",
       "name": "Linux Sunucu Yönetimi & Nginx",
-      "aliases": ["linux", "bash", "shell", "nginx", "reverse proxy", "ssh", "systemd", "ubuntu"],
-      "domains": ["devops", "backend", "cloud"],
+      "aliases": [
+        "linux",
+        "bash",
+        "shell",
+        "nginx",
+        "reverse proxy",
+        "ssh",
+        "systemd",
+        "ubuntu"
+      ],
+      "domains": [
+        "devops",
+        "backend",
+        "cloud"
+      ],
       "resources": [
         {
           "title": "Ubuntu Resmi Linux Komut Satırı Rehberi",
@@ -378,8 +584,25 @@
     {
       "id": "cloud_aws_gcp",
       "name": "Bulut Bilişim (AWS / GCP / Azure)",
-      "aliases": ["aws", "amazon web services", "gcp", "google cloud", "azure", "cloud", "ec2", "s3", "lambda", "serverless", "terraform", "iac"],
-      "domains": ["cloud", "devops", "backend"],
+      "aliases": [
+        "aws",
+        "amazon web services",
+        "gcp",
+        "google cloud",
+        "azure",
+        "cloud",
+        "ec2",
+        "s3",
+        "lambda",
+        "serverless",
+        "terraform",
+        "iac"
+      ],
+      "domains": [
+        "cloud",
+        "devops",
+        "backend"
+      ],
       "resources": [
         {
           "title": "AWS Skill Builder (Ücretsiz Cloud Temelleri)",
@@ -400,8 +623,25 @@
     {
       "id": "testing",
       "name": "Otomatik Test (Unit, Integration, Pytest / Jest)",
-      "aliases": ["testing", "unit test", "integration test", "pytest", "jest", "vitest", "playwright", "cypress", "tdd", "qa", "test automation"],
-      "domains": ["backend", "frontend", "fullstack", "qa"],
+      "aliases": [
+        "testing",
+        "unit test",
+        "integration test",
+        "pytest",
+        "jest",
+        "vitest",
+        "playwright",
+        "cypress",
+        "tdd",
+        "qa",
+        "test automation"
+      ],
+      "domains": [
+        "backend",
+        "frontend",
+        "fullstack",
+        "qa"
+      ],
       "resources": [
         {
           "title": "Pytest Resmi Dokümantasyonu",
@@ -422,8 +662,21 @@
     {
       "id": "system_design",
       "name": "Sistem Tasarımı & Ölçeklenebilir Mimari",
-      "aliases": ["system design", "microservices", "scalability", "load balancing", "distributed systems", "architecture", "clean architecture", "solid", "design patterns"],
-      "domains": ["backend", "architecture"],
+      "aliases": [
+        "system design",
+        "microservices",
+        "scalability",
+        "load balancing",
+        "distributed systems",
+        "architecture",
+        "clean architecture",
+        "solid",
+        "design patterns"
+      ],
+      "domains": [
+        "backend",
+        "architecture"
+      ],
       "resources": [
         {
           "title": "System Design Primer (Açık Kaynak Kapsamlı Rehber)",
@@ -444,8 +697,20 @@
     {
       "id": "javascript_typescript",
       "name": "Modern JavaScript & TypeScript",
-      "aliases": ["javascript", "js", "typescript", "ts", "es6", "ecmascript", "dom"],
-      "domains": ["frontend", "fullstack", "backend"],
+      "aliases": [
+        "javascript",
+        "js",
+        "typescript",
+        "ts",
+        "es6",
+        "ecmascript",
+        "dom"
+      ],
+      "domains": [
+        "frontend",
+        "fullstack",
+        "backend"
+      ],
       "resources": [
         {
           "title": "The Modern JavaScript Tutorial (javascript.info)",
@@ -466,8 +731,21 @@
     {
       "id": "react_nextjs",
       "name": "React & Next.js",
-      "aliases": ["react", "reactjs", "next.js", "nextjs", "hooks", "state management", "redux", "zustand", "ssr"],
-      "domains": ["frontend", "fullstack"],
+      "aliases": [
+        "react",
+        "reactjs",
+        "next.js",
+        "nextjs",
+        "hooks",
+        "state management",
+        "redux",
+        "zustand",
+        "ssr"
+      ],
+      "domains": [
+        "frontend",
+        "fullstack"
+      ],
       "resources": [
         {
           "title": "React Resmi Öğrenme Rehberi (react.dev)",
@@ -488,8 +766,22 @@
     {
       "id": "html_css_tailwind",
       "name": "HTML5, Modern CSS & Tailwind CSS",
-      "aliases": ["html", "css", "tailwind", "tailwindcss", "responsive", "flexbox", "grid", "accessibility", "a11y", "ui"],
-      "domains": ["frontend", "design"],
+      "aliases": [
+        "html",
+        "css",
+        "tailwind",
+        "tailwindcss",
+        "responsive",
+        "flexbox",
+        "grid",
+        "accessibility",
+        "a11y",
+        "ui"
+      ],
+      "domains": [
+        "frontend",
+        "design"
+      ],
       "resources": [
         {
           "title": "web.dev: Learn CSS & Responsive Design",
@@ -510,8 +802,23 @@
     {
       "id": "data_science_python",
       "name": "Veri Analizi (Pandas, NumPy, Görselleştirme)",
-      "aliases": ["pandas", "numpy", "data analysis", "data science", "matplotlib", "seaborn", "eda", "statistics", "power bi", "tableau", "excel"],
-      "domains": ["data", "ai"],
+      "aliases": [
+        "pandas",
+        "numpy",
+        "data analysis",
+        "data science",
+        "matplotlib",
+        "seaborn",
+        "eda",
+        "statistics",
+        "power bi",
+        "tableau",
+        "excel"
+      ],
+      "domains": [
+        "data",
+        "ai"
+      ],
       "resources": [
         {
           "title": "Kaggle Learn: Pandas & Veri Görselleştirme Mikro Kursları",
@@ -532,8 +839,23 @@
     {
       "id": "machine_learning",
       "name": "Makine Öğrenmesi & Derin Öğrenme",
-      "aliases": ["machine learning", "ml", "scikit-learn", "sklearn", "deep learning", "pytorch", "tensorflow", "neural networks", "nlp", "computer vision", "mlops"],
-      "domains": ["ai", "data"],
+      "aliases": [
+        "machine learning",
+        "ml",
+        "scikit-learn",
+        "sklearn",
+        "deep learning",
+        "pytorch",
+        "tensorflow",
+        "neural networks",
+        "nlp",
+        "computer vision",
+        "mlops"
+      ],
+      "domains": [
+        "ai",
+        "data"
+      ],
       "resources": [
         {
           "title": "Google Machine Learning Crash Course",
@@ -561,8 +883,24 @@
     {
       "id": "llm_ai_agents",
       "name": "LLM, RAG & Agentic AI Geliştirme",
-      "aliases": ["llm", "rag", "ai agent", "agents", "prompt engineering", "langchain", "vector database", "embeddings", "anthropic", "openai", "generative ai", "genai"],
-      "domains": ["ai", "backend"],
+      "aliases": [
+        "llm",
+        "rag",
+        "ai agent",
+        "agents",
+        "prompt engineering",
+        "langchain",
+        "vector database",
+        "embeddings",
+        "anthropic",
+        "openai",
+        "generative ai",
+        "genai"
+      ],
+      "domains": [
+        "ai",
+        "backend"
+      ],
       "resources": [
         {
           "title": "Anthropic Resmi Claude Geliştirici Dokümantasyonu & Tool Use",
@@ -583,8 +921,21 @@
     {
       "id": "mobile_dev",
       "name": "Mobil Uygulama Geliştirme (Flutter / React Native / Kotlin / Swift)",
-      "aliases": ["flutter", "dart", "react native", "kotlin", "android", "swift", "ios", "swiftui", "jetpack compose", "mobile"],
-      "domains": ["mobile"],
+      "aliases": [
+        "flutter",
+        "dart",
+        "react native",
+        "kotlin",
+        "android",
+        "swift",
+        "ios",
+        "swiftui",
+        "jetpack compose",
+        "mobile"
+      ],
+      "domains": [
+        "mobile"
+      ],
       "resources": [
         {
           "title": "Flutter Resmi Öğrenme Merkezi",
@@ -605,8 +956,22 @@
     {
       "id": "dsa_algorithms",
       "name": "Veri Yapıları, Algoritmalar & Mülakat Pratiği",
-      "aliases": ["algorithms", "data structures", "dsa", "leetcode", "big-o", "problem solving", "complexity", "algoritma"],
-      "domains": ["fundamentals", "backend", "frontend", "ai"],
+      "aliases": [
+        "algorithms",
+        "data structures",
+        "dsa",
+        "leetcode",
+        "big-o",
+        "problem solving",
+        "complexity",
+        "algoritma"
+      ],
+      "domains": [
+        "fundamentals",
+        "backend",
+        "frontend",
+        "ai"
+      ],
       "resources": [
         {
           "title": "NeetCode Roadmap (Kategorize Algoritma Pratiği)",
@@ -627,8 +992,20 @@
     {
       "id": "cybersecurity",
       "name": "Siber Güvenlik & Ağ Temelleri",
-      "aliases": ["cybersecurity", "pentest", "network", "networking", "tcp/ip", "linux security", "siem", "soc", "cryptography"],
-      "domains": ["security"],
+      "aliases": [
+        "cybersecurity",
+        "pentest",
+        "network",
+        "networking",
+        "tcp/ip",
+        "linux security",
+        "siem",
+        "soc",
+        "cryptography"
+      ],
+      "domains": [
+        "security"
+      ],
       "resources": [
         {
           "title": "PortSwigger Web Security Academy (Ücretsiz Laboratuvarlar)",
@@ -649,8 +1026,22 @@
     {
       "id": "uiux_product",
       "name": "UI/UX Tasarım, Figma & Ürün Yönetimi",
-      "aliases": ["figma", "ux", "ui/ux", "design system", "wireframing", "prototyping", "product management", "agile", "scrum"],
-      "domains": ["design", "product", "frontend"],
+      "aliases": [
+        "figma",
+        "ux",
+        "ui/ux",
+        "design system",
+        "wireframing",
+        "prototyping",
+        "product management",
+        "agile",
+        "scrum"
+      ],
+      "domains": [
+        "design",
+        "product",
+        "frontend"
+      ],
       "resources": [
         {
           "title": "Figma Resmi Tasarım Sistemleri ve Başlangıç Rehberi",
@@ -671,8 +1062,33 @@
     {
       "id": "visual_arts_painting",
       "name": "Görsel Sanatlar, Desen, Renk Teorisi & Resim Teknikleri",
-      "aliases": ["resim", "ressam", "görsel sanatlar", "gorsel sanatlar", "desen", "çizim", "cizim", "renk teorisi", "perspektif", "kompozisyon", "yağlıboya", "akrilik", "suluboya", "illüstrasyon", "painting", "drawing", "visual arts", "illustration", "fine arts", "sanat"],
-      "domains": ["art", "design", "education"],
+      "aliases": [
+        "resim",
+        "ressam",
+        "görsel sanatlar",
+        "gorsel sanatlar",
+        "desen",
+        "çizim",
+        "cizim",
+        "renk teorisi",
+        "perspektif",
+        "kompozisyon",
+        "yağlıboya",
+        "akrilik",
+        "suluboya",
+        "illüstrasyon",
+        "painting",
+        "drawing",
+        "visual arts",
+        "illustration",
+        "fine arts",
+        "sanat"
+      ],
+      "domains": [
+        "art",
+        "design",
+        "education"
+      ],
       "resources": [
         {
           "title": "Drawabox — Temel Çizim, Perspektif ve Form Egzersizleri",
@@ -700,8 +1116,21 @@
     {
       "id": "art_history",
       "name": "Sanat Tarihi & Estetik Analiz",
-      "aliases": ["sanat tarihi", "art history", "estetik", "akımlar", "müze", "modern sanat", "çağdaş sanat", "görsel kültür"],
-      "domains": ["art", "education", "humanities"],
+      "aliases": [
+        "sanat tarihi",
+        "art history",
+        "estetik",
+        "akımlar",
+        "müze",
+        "modern sanat",
+        "çağdaş sanat",
+        "görsel kültür"
+      ],
+      "domains": [
+        "art",
+        "education",
+        "humanities"
+      ],
       "resources": [
         {
           "title": "Khan Academy — Kapsamlı Sanat Tarihi Dersleri",
@@ -722,8 +1151,29 @@
     {
       "id": "teaching_pedagogy",
       "name": "Pedagoji, Öğretim Tasarımı & Sınıf/Atölye Yönetimi",
-      "aliases": ["öğretmen", "ogretmen", "öğretmenlik", "pedagoji", "pedagojik formasyon", "müfredat", "mufredat", "ders planı", "sınıf yönetimi", "ölçme değerlendirme", "atölye yönetimi", "eğitim", "teaching", "classroom management", "curriculum", "sanat eğitimi"],
-      "domains": ["education", "art", "humanities"],
+      "aliases": [
+        "öğretmen",
+        "ogretmen",
+        "öğretmenlik",
+        "pedagoji",
+        "pedagojik formasyon",
+        "müfredat",
+        "mufredat",
+        "ders planı",
+        "sınıf yönetimi",
+        "ölçme değerlendirme",
+        "atölye yönetimi",
+        "eğitim",
+        "teaching",
+        "classroom management",
+        "curriculum",
+        "sanat eğitimi"
+      ],
+      "domains": [
+        "education",
+        "art",
+        "humanities"
+      ],
       "resources": [
         {
           "title": "MoMA — Art & Activity: Etkileşimli Sanat Eğitimi Stratejileri",
@@ -751,8 +1201,21 @@
     {
       "id": "digital_marketing",
       "name": "Dijital Pazarlama, İçerik Stratejisi & Marka İletişimi",
-      "aliases": ["pazarlama", "dijital pazarlama", "marketing", "seo", "sosyal medya", "marka", "içerik", "reklam", "e-ticaret"],
-      "domains": ["marketing", "business"],
+      "aliases": [
+        "pazarlama",
+        "dijital pazarlama",
+        "marketing",
+        "seo",
+        "sosyal medya",
+        "marka",
+        "içerik",
+        "reklam",
+        "e-ticaret"
+      ],
+      "domains": [
+        "marketing",
+        "business"
+      ],
       "resources": [
         {
           "title": "Google Skillshop — Ücretsiz Dijital Pazarlama & Ads Eğitimleri",
@@ -773,8 +1236,21 @@
     {
       "id": "finance_economics",
       "name": "Finans, Muhasebe & Ekonomi Temelleri",
-      "aliases": ["finans", "ekonomi", "muhasebe", "bütçe", "yatırım", "finance", "accounting", "financial modeling", "işletme"],
-      "domains": ["finance", "business"],
+      "aliases": [
+        "finans",
+        "ekonomi",
+        "muhasebe",
+        "bütçe",
+        "yatırım",
+        "finance",
+        "accounting",
+        "financial modeling",
+        "işletme"
+      ],
+      "domains": [
+        "finance",
+        "business"
+      ],
       "resources": [
         {
           "title": "Khan Academy — Temel Finans ve Sermaye Piyasaları",
@@ -788,8 +1264,21 @@
     {
       "id": "psychology_counseling",
       "name": "Psikoloji, İletişim & Rehberlik",
-      "aliases": ["psikoloji", "rehberlik", "danışmanlık", "iletişim", "psychology", "counseling", "çocuk gelişimi", "gelişim psikolojisi"],
-      "domains": ["psychology", "education", "humanities"],
+      "aliases": [
+        "psikoloji",
+        "rehberlik",
+        "danışmanlık",
+        "iletişim",
+        "psychology",
+        "counseling",
+        "çocuk gelişimi",
+        "gelişim psikolojisi"
+      ],
+      "domains": [
+        "psychology",
+        "education",
+        "humanities"
+      ],
       "resources": [
         {
           "title": "Yale University — Introduction to Psychology (Coursera)",
@@ -803,8 +1292,23 @@
     {
       "id": "music_theory",
       "name": "Müzik Teorisi, Armoni & Solfej",
-      "aliases": ["müzik", "muzik", "enstrüman", "piyano", "gitar", "armoni", "solfej", "music", "music theory", "beste"],
-      "domains": ["music", "art", "education"],
+      "aliases": [
+        "müzik",
+        "muzik",
+        "enstrüman",
+        "piyano",
+        "gitar",
+        "armoni",
+        "solfej",
+        "music",
+        "music theory",
+        "beste"
+      ],
+      "domains": [
+        "music",
+        "art",
+        "education"
+      ],
       "resources": [
         {
           "title": "musictheory.net — İnteraktif Müzik Teorisi Dersleri",
@@ -818,8 +1322,21 @@
     {
       "id": "language_communication",
       "name": "İngilizce & Akademik/Mesleki İletişim",
-      "aliases": ["ingilizce", "english", "yabancı dil", "sunum", "iletişim", "ielts", "toefl", "akademik yazım"],
-      "domains": ["language", "education", "business"],
+      "aliases": [
+        "ingilizce",
+        "english",
+        "yabancı dil",
+        "sunum",
+        "iletişim",
+        "ielts",
+        "toefl",
+        "akademik yazım"
+      ],
+      "domains": [
+        "language",
+        "education",
+        "business"
+      ],
       "resources": [
         {
           "title": "BBC Learning English — Seviye Bazlı Ücretsiz Dersler",
@@ -838,7 +1355,15 @@
       "cost_type": "Ücretli / Sınavlı",
       "duration": "3–4 hafta hazırlık",
       "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
-      "tags": ["backend", "cloud", "devops", "fullstack", "aws", "docker", "linux"]
+      "tags": [
+        "backend",
+        "cloud",
+        "devops",
+        "fullstack",
+        "aws",
+        "docker",
+        "linux"
+      ]
     },
     {
       "name": "AWS Certified Developer – Associate",
@@ -846,7 +1371,14 @@
       "cost_type": "Ücretli / Sınavlı",
       "duration": "6–8 hafta hazırlık",
       "url": "https://aws.amazon.com/certification/certified-developer-associate/",
-      "tags": ["backend", "cloud", "aws", "api", "serverless", "microservices"]
+      "tags": [
+        "backend",
+        "cloud",
+        "aws",
+        "api",
+        "serverless",
+        "microservices"
+      ]
     },
     {
       "name": "Docker Foundations Professional Certificate",
@@ -854,7 +1386,13 @@
       "cost_type": "Ücretsiz",
       "duration": "1–2 hafta",
       "url": "https://docs.docker.com/get-started/",
-      "tags": ["docker", "backend", "devops", "fullstack", "containers"]
+      "tags": [
+        "docker",
+        "backend",
+        "devops",
+        "fullstack",
+        "containers"
+      ]
     },
     {
       "name": "GitHub Foundations Certification",
@@ -862,7 +1400,15 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "1–2 hafta (GitHub Student Pack ile avantajlı)",
       "url": "https://resources.github.com/learn/certifications/",
-      "tags": ["git", "github", "cicd", "backend", "frontend", "fullstack", "devops"]
+      "tags": [
+        "git",
+        "github",
+        "cicd",
+        "backend",
+        "frontend",
+        "fullstack",
+        "devops"
+      ]
     },
     {
       "name": "freeCodeCamp Back End Development and APIs",
@@ -870,7 +1416,14 @@
       "cost_type": "Ücretsiz",
       "duration": "3–4 hafta proje tabanlı",
       "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis/",
-      "tags": ["backend", "nodejs", "rest", "api", "mongodb", "fullstack"]
+      "tags": [
+        "backend",
+        "nodejs",
+        "rest",
+        "api",
+        "mongodb",
+        "fullstack"
+      ]
     },
     {
       "name": "Postman API Fundamentals Student Expert",
@@ -878,7 +1431,14 @@
       "cost_type": "Ücretsiz",
       "duration": "1 gün (4–6 saat)",
       "url": "https://academy.postman.com/path/postman-api-fundamentals-student-expert",
-      "tags": ["backend", "rest", "api", "testing", "qa", "fullstack"]
+      "tags": [
+        "backend",
+        "rest",
+        "api",
+        "testing",
+        "qa",
+        "fullstack"
+      ]
     },
     {
       "name": "CS50P: Introduction to Programming with Python Certificate",
@@ -886,7 +1446,14 @@
       "cost_type": "Ücretsiz",
       "duration": "4–6 hafta (ücretsiz sertifika seçeneği)",
       "url": "https://cs50.harvard.edu/python/",
-      "tags": ["python", "backend", "data", "ai", "fastapi", "django"]
+      "tags": [
+        "python",
+        "backend",
+        "data",
+        "ai",
+        "fastapi",
+        "django"
+      ]
     },
     {
       "name": "MongoDB Associate Developer Certification",
@@ -894,7 +1461,13 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "3–4 hafta (GitHub Student Pack ile ücretsiz sınav hakkı)",
       "url": "https://learn.mongodb.com/pages/certification-program",
-      "tags": ["mongodb", "nosql", "backend", "fullstack", "database"]
+      "tags": [
+        "mongodb",
+        "nosql",
+        "backend",
+        "fullstack",
+        "database"
+      ]
     },
     {
       "name": "Meta Front-End Developer Professional Certificate",
@@ -902,7 +1475,14 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "6–10 hafta (Coursera Financial Aid mevcut)",
       "url": "https://www.coursera.org/professional-certificates/meta-front-end-developer",
-      "tags": ["frontend", "react", "javascript", "html", "css", "fullstack"]
+      "tags": [
+        "frontend",
+        "react",
+        "javascript",
+        "html",
+        "css",
+        "fullstack"
+      ]
     },
     {
       "name": "freeCodeCamp Responsive Web Design & JavaScript",
@@ -910,7 +1490,13 @@
       "cost_type": "Ücretsiz",
       "duration": "3–5 hafta proje tabanlı",
       "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
-      "tags": ["frontend", "html", "css", "javascript", "tailwind"]
+      "tags": [
+        "frontend",
+        "html",
+        "css",
+        "javascript",
+        "tailwind"
+      ]
     },
     {
       "name": "Kubernetes and Cloud Native Associate (KCNA)",
@@ -918,7 +1504,13 @@
       "cost_type": "Ücretli / Sınavlı",
       "duration": "4–6 hafta hazırlık",
       "url": "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/",
-      "tags": ["kubernetes", "devops", "cloud", "docker", "linux"]
+      "tags": [
+        "kubernetes",
+        "devops",
+        "cloud",
+        "docker",
+        "linux"
+      ]
     },
     {
       "name": "Google Cloud Associate Cloud Engineer",
@@ -926,7 +1518,13 @@
       "cost_type": "Ücretli / Sınavlı",
       "duration": "6–8 hafta hazırlık",
       "url": "https://cloud.google.com/learn/certification/cloud-engineer",
-      "tags": ["gcp", "cloud", "devops", "kubernetes", "backend"]
+      "tags": [
+        "gcp",
+        "cloud",
+        "devops",
+        "kubernetes",
+        "backend"
+      ]
     },
     {
       "name": "Google Data Analytics Professional Certificate",
@@ -934,7 +1532,13 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "6–8 hafta (Financial Aid mevcut)",
       "url": "https://www.coursera.org/professional-certificates/google-data-analytics",
-      "tags": ["data", "sql", "pandas", "analytics", "tableau"]
+      "tags": [
+        "data",
+        "sql",
+        "pandas",
+        "analytics",
+        "tableau"
+      ]
     },
     {
       "name": "DeepLearning.AI Machine Learning Specialization",
@@ -942,7 +1546,14 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "6–8 hafta (Audit ücretsiz / Financial Aid)",
       "url": "https://www.coursera.org/specializations/machine-learning-introduction",
-      "tags": ["ai", "ml", "machine learning", "python", "data", "pytorch"]
+      "tags": [
+        "ai",
+        "ml",
+        "machine learning",
+        "python",
+        "data",
+        "pytorch"
+      ]
     },
     {
       "name": "DeepLearning.AI Generative AI & AI Agents Short Courses",
@@ -950,7 +1561,13 @@
       "cost_type": "Ücretsiz",
       "duration": "1–2 hafta",
       "url": "https://www.deeplearning.ai/short-courses/",
-      "tags": ["ai", "llm", "agents", "rag", "python"]
+      "tags": [
+        "ai",
+        "llm",
+        "agents",
+        "rag",
+        "python"
+      ]
     },
     {
       "name": "Google Cybersecurity Professional Certificate",
@@ -958,7 +1575,13 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "6–8 hafta",
       "url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
-      "tags": ["security", "cybersecurity", "linux", "networking", "owasp"]
+      "tags": [
+        "security",
+        "cybersecurity",
+        "linux",
+        "networking",
+        "owasp"
+      ]
     },
     {
       "name": "Google UX Design Professional Certificate",
@@ -966,7 +1589,13 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "6–8 hafta",
       "url": "https://www.coursera.org/professional-certificates/google-ux-design",
-      "tags": ["design", "ux", "ui/ux", "figma", "product"]
+      "tags": [
+        "design",
+        "ux",
+        "ui/ux",
+        "figma",
+        "product"
+      ]
     },
     {
       "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
@@ -974,7 +1603,13 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "2–3 hafta (Öğrencilere %30-%45 indirim)",
       "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
-      "tags": ["azure", "cloud", "dotnet", "devops", "backend"]
+      "tags": [
+        "azure",
+        "cloud",
+        "dotnet",
+        "devops",
+        "backend"
+      ]
     },
     {
       "name": "MoMA: Art & Activity — Interactive Strategies for Teaching with Art",
@@ -982,7 +1617,19 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "3–4 hafta (Audit ücretsiz / Financial Aid)",
       "url": "https://www.coursera.org/learn/art-activity",
-      "tags": ["art", "painting", "teaching", "pedagogy", "education", "görsel sanatlar", "ressam", "öğretmen", "sanat", "müfredat", "atölye"]
+      "tags": [
+        "art",
+        "painting",
+        "teaching",
+        "pedagogy",
+        "education",
+        "görsel sanatlar",
+        "ressam",
+        "öğretmen",
+        "sanat",
+        "müfredat",
+        "atölye"
+      ]
     },
     {
       "name": "MoMA: Modern Art & Ideas Certificate",
@@ -990,7 +1637,18 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "4–5 hafta (Audit ücretsiz / Financial Aid)",
       "url": "https://www.coursera.org/learn/modern-art-ideas",
-      "tags": ["art", "painting", "art history", "visual arts", "görsel sanatlar", "ressam", "resim", "sanat tarihi", "sanat", "estetik"]
+      "tags": [
+        "art",
+        "painting",
+        "art history",
+        "visual arts",
+        "görsel sanatlar",
+        "ressam",
+        "resim",
+        "sanat tarihi",
+        "sanat",
+        "estetik"
+      ]
     },
     {
       "name": "CalArts: Graphic Design & Visual Arts Specialization",
@@ -998,7 +1656,17 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "6–8 hafta (Financial Aid mevcut)",
       "url": "https://www.coursera.org/specializations/graphic-design",
-      "tags": ["art", "design", "graphic design", "visual arts", "kompozisyon", "renk teorisi", "görsel sanatlar", "illüstrasyon", "ressam"]
+      "tags": [
+        "art",
+        "design",
+        "graphic design",
+        "visual arts",
+        "kompozisyon",
+        "renk teorisi",
+        "görsel sanatlar",
+        "illüstrasyon",
+        "ressam"
+      ]
     },
     {
       "name": "Foundations of Teaching for Learning Certificate",
@@ -1006,7 +1674,17 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "4–6 hafta (Audit ücretsiz)",
       "url": "https://www.coursera.org/learn/teaching",
-      "tags": ["teaching", "pedagogy", "education", "öğretmen", "öğretmenlik", "pedagoji", "sınıf yönetimi", "müfredat", "ders planı"]
+      "tags": [
+        "teaching",
+        "pedagogy",
+        "education",
+        "öğretmen",
+        "öğretmenlik",
+        "pedagoji",
+        "sınıf yönetimi",
+        "müfredat",
+        "ders planı"
+      ]
     },
     {
       "name": "HubSpot Digital & Content Marketing Certification",
@@ -1014,7 +1692,15 @@
       "cost_type": "Ücretsiz",
       "duration": "1–2 hafta",
       "url": "https://academy.hubspot.com/",
-      "tags": ["marketing", "pazarlama", "dijital pazarlama", "içerik", "marka", "sosyal medya", "business"]
+      "tags": [
+        "marketing",
+        "pazarlama",
+        "dijital pazarlama",
+        "içerik",
+        "marka",
+        "sosyal medya",
+        "business"
+      ]
     },
     {
       "name": "Google Skillshop Dijital Pazarlama & Ads Sertifikası",
@@ -1022,7 +1708,14 @@
       "cost_type": "Ücretsiz",
       "duration": "1–2 hafta",
       "url": "https://skillshop.withgoogle.com/",
-      "tags": ["marketing", "pazarlama", "dijital pazarlama", "reklam", "seo", "e-ticaret"]
+      "tags": [
+        "marketing",
+        "pazarlama",
+        "dijital pazarlama",
+        "reklam",
+        "seo",
+        "e-ticaret"
+      ]
     },
     {
       "name": "Yale University: Introduction to Psychology Certificate",
@@ -1030,7 +1723,203 @@
       "cost_type": "Öğrenci İndirimli",
       "duration": "5–6 hafta (Audit ücretsiz)",
       "url": "https://www.coursera.org/learn/introduction-psychology",
-      "tags": ["psychology", "psikoloji", "rehberlik", "danışmanlık", "çocuk gelişimi", "pedagoji", "öğretmen"]
+      "tags": [
+        "psychology",
+        "psikoloji",
+        "rehberlik",
+        "danışmanlık",
+        "çocuk gelişimi",
+        "pedagoji",
+        "öğretmen"
+      ]
+    },
+    {
+      "name": "Google Project Management Professional Certificate",
+      "provider": "Google (Coursera)",
+      "cost_type": "Öğrenci İndirimli",
+      "duration": "4–6 ay (esnek)",
+      "url": "https://www.coursera.org/professional-certificates/google-project-management",
+      "tags": [
+        "project",
+        "management",
+        "pm",
+        "agile",
+        "scrum",
+        "proje",
+        "yönetim",
+        "yonetim",
+        "business"
+      ]
+    },
+    {
+      "name": "Google Digital Marketing & E-commerce Certificate",
+      "provider": "Google (Coursera)",
+      "cost_type": "Öğrenci İndirimli",
+      "duration": "4–6 ay (esnek)",
+      "url": "https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce",
+      "tags": [
+        "marketing",
+        "digital_marketing",
+        "pazarlama",
+        "seo",
+        "eticaret",
+        "reklam",
+        "sosyal medya"
+      ]
+    },
+    {
+      "name": "Google IT Support Professional Certificate",
+      "provider": "Google (Coursera)",
+      "cost_type": "Öğrenci İndirimli",
+      "duration": "3–6 ay (esnek)",
+      "url": "https://www.coursera.org/professional-certificates/google-it-support",
+      "tags": [
+        "it",
+        "support",
+        "linux",
+        "network",
+        "system",
+        "destek",
+        "tekniker",
+        "sistem"
+      ]
+    },
+    {
+      "name": "Meta Back-End Developer Professional Certificate",
+      "provider": "Meta (Coursera)",
+      "cost_type": "Öğrenci İndirimli",
+      "duration": "4–6 ay (esnek)",
+      "url": "https://www.coursera.org/professional-certificates/meta-back-end-developer",
+      "tags": [
+        "backend",
+        "python",
+        "django",
+        "api",
+        "sql",
+        "rest",
+        "web"
+      ]
+    },
+    {
+      "name": "IBM Data Science Professional Certificate",
+      "provider": "IBM (Coursera)",
+      "cost_type": "Öğrenci İndirimli",
+      "duration": "4–6 ay (esnek)",
+      "url": "https://www.coursera.org/professional-certificates/ibm-data-science",
+      "tags": [
+        "data",
+        "python",
+        "ml",
+        "pandas",
+        "sql",
+        "veri",
+        "bilimi"
+      ]
+    },
+    {
+      "name": "IBM DevOps and Software Engineering Certificate",
+      "provider": "IBM (Coursera)",
+      "cost_type": "Öğrenci İndirimli",
+      "duration": "4–6 ay (esnek)",
+      "url": "https://www.coursera.org/professional-certificates/devops-and-software-engineering",
+      "tags": [
+        "devops",
+        "docker",
+        "kubernetes",
+        "ci",
+        "cd",
+        "cloud",
+        "linux",
+        "backend"
+      ]
+    },
+    {
+      "name": "Harvard CS50x: Introduction to Computer Science",
+      "provider": "Harvard / edX",
+      "cost_type": "Ücretsiz",
+      "duration": "10–12 hafta",
+      "url": "https://cs50.harvard.edu/x/",
+      "tags": [
+        "software",
+        "computer",
+        "python",
+        "sql",
+        "web",
+        "backend",
+        "frontend",
+        "yazılım"
+      ]
+    },
+    {
+      "name": "BTK Akademi — Çevrimiçi Mesleki ve Teknik Sertifika Programları",
+      "provider": "BTK Akademi (T.C.)",
+      "cost_type": "Ücretsiz",
+      "duration": "Esnek",
+      "url": "https://www.btkakademi.gov.tr/portal",
+      "tags": [
+        "python",
+        "java",
+        "web",
+        "data",
+        "security",
+        "marketing",
+        "finance",
+        "project",
+        "türkiye",
+        "sertifika"
+      ]
+    },
+    {
+      "name": "Autodesk Certified User / AutoCAD & Revit Eğitimleri",
+      "provider": "Autodesk",
+      "cost_type": "Öğrenci İndirimli",
+      "duration": "4–8 hafta",
+      "url": "https://www.autodesk.com/certification/overview",
+      "tags": [
+        "cad",
+        "autocad",
+        "revit",
+        "mimarlık",
+        "mimarlik",
+        "inşaat",
+        "makine",
+        "mekanik",
+        "tasarım",
+        "teknik"
+      ]
+    },
+    {
+      "name": "Yale Financial Markets Certificate",
+      "provider": "Yale University (Coursera)",
+      "cost_type": "Ücretsiz",
+      "duration": "7 hafta",
+      "url": "https://www.coursera.org/learn/financial-markets-global",
+      "tags": [
+        "finance",
+        "finans",
+        "ekonomi",
+        "yatırım",
+        "banka",
+        "muhasebe",
+        "accounting"
+      ]
+    },
+    {
+      "name": "Arizona State University TESOL / Teaching Certificate",
+      "provider": "ASU (Coursera)",
+      "cost_type": "Öğrenci İndirimli",
+      "duration": "8–12 hafta",
+      "url": "https://www.coursera.org/professional-certificates/tesol",
+      "tags": [
+        "teaching",
+        "education",
+        "pedagogy",
+        "öğretmen",
+        "ogretmen",
+        "eğitim",
+        "egitim",
+        "dil"
+      ]
     }
   ]
 }

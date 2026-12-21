@@ -1,8 +1,26 @@
 "use client";
 
 import { getSupabaseClient } from "@/lib/supabase";
-import { getSavedPlans, savePlanToHistory } from "@/lib/api";
+import { clearLocalUserData } from "@/lib/api";
 import type { InterviewState, PlanDetail, SavedPlanMeta } from "@/lib/types";
+
+const ACTIVE_USER_KEY = "pathforge_active_user_id";
+
+export function markActiveCloudUser(userId: string): void {
+  if (typeof window === "undefined") return;
+  const previous = window.localStorage.getItem(ACTIVE_USER_KEY);
+  if (previous && previous !== userId) {
+    // Different user logged in on the same browser: strictly wipe previous user's local cache!
+    clearLocalUserData();
+  }
+  window.localStorage.setItem(ACTIVE_USER_KEY, userId);
+}
+
+export function clearActiveCloudUser(): void {
+  if (typeof window === "undefined") return;
+  clearLocalUserData();
+  window.localStorage.removeItem(ACTIVE_USER_KEY);
+}
 
 export async function syncPlanMetaToCloud(
   userId: string,
@@ -43,7 +61,7 @@ export async function fetchCloudPlans(userId: string): Promise<SavedPlanMeta[]> 
 
   if (error || !data) return [];
 
-  const cloudPlans: SavedPlanMeta[] = data.map((row) => ({
+  return data.map((row) => ({
     id: String(row.id),
     target_role: String(row.target_role),
     current_match_score: Number(row.current_match_score ?? 0),
@@ -51,20 +69,6 @@ export async function fetchCloudPlans(userId: string): Promise<SavedPlanMeta[]> 
     total_days: Number(row.total_days ?? 7),
     updated_at: String(row.updated_at || new Date().toISOString()),
   }));
-
-  // Keep local cache warm for instant offline/back navigation
-  for (const plan of cloudPlans.slice(0, 8)) {
-    savePlanToHistory(plan);
-  }
-  return cloudPlans;
-}
-
-export async function migrateGuestPlansToCloud(userId: string): Promise<void> {
-  const localPlans = getSavedPlans();
-  if (!localPlans.length) return;
-  for (const plan of localPlans) {
-    await syncPlanMetaToCloud(userId, plan);
-  }
 }
 
 export async function saveUserProfileInputs(

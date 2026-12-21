@@ -310,58 +310,13 @@ export default function RealtimeInterviewView({
         }, 110);
       };
 
-      // Skip OpenAI TTS if it already failed once in this session so voice starts instantly
-      const skipServerTts =
-        typeof window !== "undefined" &&
-        window.sessionStorage.getItem("pathforge_tts_unavailable") === "1";
-
-      if (!skipServerTts) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = window.setTimeout(() => controller.abort(), 3200);
-          const res = await fetch("/api/interview/tts", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text }),
-            signal: controller.signal,
-          });
-          window.clearTimeout(timeoutId);
-          if (res.ok) {
-            const blob = await res.blob();
-            const url = URL.createObjectURL(blob);
-            const audio = new Audio(url);
-            ttsAudioRef.current = audio;
-            await new Promise<void>((resolve) => {
-              audio.onplaying = () => beginPulseOnAudioStart();
-              audio.onended = () => {
-                stopSpeakingPulse();
-                URL.revokeObjectURL(url);
-                resolve();
-              };
-              audio.onerror = () => {
-                stopSpeakingPulse();
-                URL.revokeObjectURL(url);
-                resolve();
-              };
-              audio.play().catch(() => resolve());
-            });
-            stopSpeakingPulse();
-            startSpeechListening();
-            return;
-          } else if (res.status === 401 || res.status === 403 || res.status === 502) {
-            window.sessionStorage.setItem("pathforge_tts_unavailable", "1");
-          }
-        } catch {
-          // fall back immediately to zero-latency browser speechSynthesis
-        }
-      }
-
+      // Speak immediately via browser SpeechSynthesis (0 ms latency right when text appears!)
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         await new Promise<void>((resolve) => {
           const utter = new SpeechSynthesisUtterance(text);
           utter.lang = "tr-TR";
-          utter.rate = 1.03;
+          utter.rate = 1.04;
           utter.pitch = 1.06;
 
           // Explicitly pick a female Turkish voice (avoid male voices like Tolga/Ahmet)
