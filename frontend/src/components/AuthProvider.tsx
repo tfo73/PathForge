@@ -23,7 +23,12 @@ import {
   Cloud,
 } from "lucide-react";
 import { getSupabaseClient, isSupabaseEnabled } from "@/lib/supabase";
-import { clearActiveCloudUser, markActiveCloudUser } from "@/lib/cloudSync";
+import {
+  clearActiveCloudUser,
+  fetchCloudPlans,
+  markActiveCloudUser,
+} from "@/lib/cloudSync";
+import type { SavedPlanMeta } from "@/lib/types";
 
 // Common 10-minute / disposable email providers blocked at signup
 const DISPOSABLE_EMAIL_DOMAINS = new Set([
@@ -89,6 +94,8 @@ export interface OpenAuthModalOptions {
 
 interface AuthContextValue {
   user: User | null;
+  cloudPlans: SavedPlanMeta[];
+  refreshCloudPlans: () => Promise<void>;
   loading: boolean;
   signingOut: boolean;
   isConfigured: boolean;
@@ -102,6 +109,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue>({
   user: null,
+  cloudPlans: [],
+  refreshCloudPlans: async () => {},
   loading: false,
   signingOut: false,
   isConfigured: false,
@@ -117,6 +126,7 @@ export function useAuth() {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
+  const [cloudPlans, setCloudPlans] = useState<SavedPlanMeta[]>([]);
   const [loading, setLoading] = useState<boolean>(isSupabaseEnabled);
   const [signingOut, setSigningOut] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -166,6 +176,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       subscription.unsubscribe();
     };
   }, []);
+
+  const refreshCloudPlans = useCallback(async () => {
+    if (!user) {
+      setCloudPlans([]);
+      return;
+    }
+    const plans = await fetchCloudPlans(user.id);
+    setCloudPlans(plans);
+  }, [user]);
+
+  // Pre-fetch the signed-in user's cloud plans immediately (even while on Landing /) so /app opens with 0 ms delay!
+  useEffect(() => {
+    if (!user) {
+      setCloudPlans([]);
+      return;
+    }
+    let cancelled = false;
+    fetchCloudPlans(user.id).then((plans) => {
+      if (!cancelled) setCloudPlans(plans);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   const openAuthModal = useCallback(
     (
@@ -363,6 +397,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
+        cloudPlans,
+        refreshCloudPlans,
         loading,
         signingOut,
         isConfigured: isSupabaseEnabled,

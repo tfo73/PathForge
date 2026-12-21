@@ -170,26 +170,21 @@ export default function HomePage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [liveSteps, setLiveSteps] = useState<LiveStepState[]>(INITIAL_STEPS);
   const [error, setError] = useState<string | null>(null);
-  const [savedPlans, setSavedPlans] = useState<SavedPlanMeta[]>([]);
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const plansStripRef = useRef<HTMLDivElement | null>(null);
-  const { user, isConfigured: isAuthConfigured, openAuthModal } = useAuth();
+  const {
+    user,
+    cloudPlans: savedPlans,
+    refreshCloudPlans,
+    isConfigured: isAuthConfigured,
+    openAuthModal,
+  } = useAuth();
 
   useEffect(() => {
-    if (!user) {
-      setSavedPlans([]);
-      return;
+    if (user) {
+      void refreshCloudPlans();
     }
-    let cancelled = false;
-    fetchCloudPlans(user.id).then((cloud) => {
-      if (!cancelled) {
-        setSavedPlans(cloud);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [user]);
+  }, [user, refreshCloudPlans]);
 
   // AI Polish & Missing Q&A states
   const [polishingField, setPolishingField] = useState<
