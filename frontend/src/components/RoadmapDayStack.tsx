@@ -162,7 +162,10 @@ export default function RoadmapDayStack({
                         : "bg-white text-[#6E6E73] border border-[#E5E5EA] hover:text-[#1D1D1F] hover:border-[#C7C7CC]"
                     }`}
                   >
-                    <span>{d.day_number}.</span>
+                    <span className="relative inline-block">
+                      {d.day_number}
+                      <span className="absolute left-full">.</span>
+                    </span>
                   </button>
                 );
               })}
