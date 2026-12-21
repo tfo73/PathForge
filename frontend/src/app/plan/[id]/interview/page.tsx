@@ -97,7 +97,7 @@ export default function InterviewRoomPage() {
     if (!planId) return;
     let cancelled = false;
 
-    // Instant render from cached plan snapshot if navigating from /plan/[id]
+    // Instant render from cached plan + interview snapshot (eliminates chooser -> chat flicker!)
     let hadCachedPlan = false;
     try {
       const rawCached = window.sessionStorage.getItem(
@@ -107,9 +107,21 @@ export default function InterviewRoomPage() {
         const parsed = JSON.parse(rawCached) as PlanDetail;
         if (parsed && parsed.id === planId) {
           setPlan(parsed);
-          setLoading(false);
           hadCachedPlan = true;
         }
+      }
+      const rawIv = window.sessionStorage.getItem(
+        `pathforge_iv_cache_${planId}`
+      );
+      if (rawIv) {
+        const parsedIv = JSON.parse(rawIv) as InterviewState;
+        if (parsedIv && parsedIv.plan_id === planId) {
+          setInterview(parsedIv);
+          setInterviewMode("text");
+        }
+      }
+      if (hadCachedPlan) {
+        setLoading(false);
       }
     } catch {
       // ignore cache parse errors
@@ -200,10 +212,27 @@ export default function InterviewRoomPage() {
     saveInterviewIdForPlan(planId, completedInterview.id);
   }
 
+  useEffect(() => {
+    if (!planId || !interview) return;
+    try {
+      window.sessionStorage.setItem(
+        `pathforge_iv_cache_${planId}`,
+        JSON.stringify(interview)
+      );
+    } catch {
+      // ignore
+    }
+  }, [planId, interview]);
+
   function handleResetToModeChoice() {
     setInterview(null);
     setInterviewMode("choose");
     setError(null);
+    try {
+      window.sessionStorage.removeItem(`pathforge_iv_cache_${planId}`);
+    } catch {
+      // ignore
+    }
   }
 
   async function handleFinishTextInterview() {

@@ -857,29 +857,6 @@ export default function HomePage() {
             onSubmit={handleSubmit}
             className="apple-card p-6 sm:p-9 space-y-7"
           >
-            {/* Clean One-Click Demo Bar */}
-            <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#F5F5F7]/80 border border-black/[0.05] px-4 py-3">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0A4DA2]/10 text-[#0A4DA2]">
-                  <Sparkles className="h-4 w-4" />
-                </span>
-                <p className="text-[14px] font-semibold text-[#1D1D1F]">
-                  Hızlı Deneme
-                </p>
-              </div>
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.015 }}
-                whileTap={{ scale: 0.985 }}
-                onClick={handleLoadDemo}
-                disabled={loadingDemo}
-                className="apple-btn-secondary shrink-0 text-[13px] py-2 px-4 text-[#0A4DA2] border-[#0A4DA2]/20 hover:bg-[#0A4DA2]/[0.05]"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                {loadingDemo ? "Yükleniyor..." : "Örnek CV & Hedef Yükle"}
-              </motion.button>
-            </div>
-
             {/* Section 1: CV Input (Always-visible fixed textarea + PDF Upload button, both combined!) */}
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1365,7 +1342,7 @@ export default function HomePage() {
                     htmlFor="jd-text"
                     className="text-[14px] font-medium text-[#1D1D1F]"
                   >
-                    İş İlanı Metni / Beklenen Nitelikler
+                    İş İlanı / Beklenen Nitelikler
                   </label>
                   <div className="flex items-center gap-2.5">
                     <button

@@ -126,10 +126,35 @@ export default function PlanDetailPage() {
 
   useEffect(() => {
     if (!planId) return;
-    setLoading(true);
+    let hadCached = false;
+    try {
+      const cachedRaw = window.sessionStorage.getItem(
+        `pathforge_plan_cache_${planId}`
+      );
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw) as PlanDetail;
+        if (parsed && parsed.id === planId) {
+          setPlan(parsed);
+          setLoading(false);
+          hadCached = true;
+        }
+      }
+    } catch {
+      // ignore cache errors
+    }
+
+    if (!hadCached) setLoading(true);
     getPlan(planId)
       .then((data) => {
         setPlan(data);
+        try {
+          window.sessionStorage.setItem(
+            `pathforge_plan_cache_${data.id}`,
+            JSON.stringify(data)
+          );
+        } catch {
+          // ignore storage quota errors
+        }
         savePlanToHistory({
           id: data.id,
           target_role: data.target_role,
@@ -143,9 +168,11 @@ export default function PlanDetailPage() {
         }
       })
       .catch((err) => {
-        setError(
-          err instanceof Error ? err.message : "Plan detayları yüklenemedi."
-        );
+        if (!hadCached) {
+          setError(
+            err instanceof Error ? err.message : "Plan detayları yüklenemedi."
+          );
+        }
       })
       .finally(() => setLoading(false));
   }, [planId]);
@@ -267,7 +294,12 @@ export default function PlanDetailPage() {
         }
       />
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+      <motion.main
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.2 }}
+        className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6"
+      >
         {/* Top Expandable Full-Roadmap Google Calendar Sync Panel */}
         {showCalendarPanel && plan.days.length > 0 && (
           <motion.div
@@ -888,7 +920,7 @@ export default function PlanDetailPage() {
 
         {/* Verified Certificates */}
         <CertificateCard certificates={plan.certificates} />
-      </main>
+      </motion.main>
     </div>
   );
 }

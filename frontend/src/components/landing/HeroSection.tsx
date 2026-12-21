@@ -19,7 +19,7 @@ export function HeroSection() {
       id="ana-sayfa"
       className="relative mx-auto w-full max-w-7xl scroll-mt-[5.5rem] px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16 lg:px-10 lg:pt-16 lg:pb-18"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20 xl:gap-24">
         {/* Left Copy Column */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -81,7 +81,7 @@ export function HeroSection() {
         </motion.div>
 
         {/* Right Visual Column */}
-        <div className="relative lg:col-span-7 lg:pl-6">
+        <div className="relative lg:col-span-7 lg:pl-10">
           <AbstractShapes />
           <LaptopMockup />
         </div>

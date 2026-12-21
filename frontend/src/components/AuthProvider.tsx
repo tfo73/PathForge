@@ -295,8 +295,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setAuthError(emailValidationError);
           return;
         }
-        if (password.length < 6) {
-          setAuthError("Şifren en az 6 karakter olmalıdır.");
+        if (password.length < 8) {
+          setAuthError("Şifren en az 8 karakter olmalıdır.");
           return;
         }
         const { data, error } = await sb.auth.signUp({
@@ -545,9 +545,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="En az 6 karakter"
+                      placeholder={tab === "signup" ? "En az 8 karakter" : "Şifren"}
                       required
-                      minLength={6}
+                      minLength={tab === "signup" ? 8 : 6}
                       className="apple-input pl-10 py-2.5 text-[14px]"
                     />
                   </div>

@@ -410,7 +410,11 @@ export function clearLocalUserData(): void {
     const sessionKeys: string[] = [];
     for (let i = 0; i < window.sessionStorage.length; i++) {
       const k = window.sessionStorage.key(i);
-      if (k && k.startsWith("pathforge_plan_cache_")) {
+      if (
+        k &&
+        (k.startsWith("pathforge_plan_cache_") ||
+          k.startsWith("pathforge_iv_cache_"))
+      ) {
         sessionKeys.push(k);
       }
     }
