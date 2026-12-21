@@ -30,6 +30,8 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import LoadingSteps, { type LiveStepState } from "@/components/LoadingSteps";
+import { useAuth } from "@/components/AuthProvider";
+import { fetchCloudPlans, syncPlanMetaToCloud } from "@/lib/cloudSync";
 import {
   analyzePlanWithProgress,
   fetchJobFromUrl,
@@ -165,6 +167,23 @@ export default function HomePage() {
   const [error, setError] = useState<string | null>(null);
   const [savedPlans, setSavedPlans] = useState<SavedPlanMeta[]>([]);
   const [health, setHealth] = useState<HealthStatus | null>(null);
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user) {
+      setSavedPlans(getSavedPlans());
+      return;
+    }
+    let cancelled = false;
+    fetchCloudPlans(user.id).then((cloud) => {
+      if (!cancelled && cloud.length > 0) {
+        setSavedPlans(cloud);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   // AI Polish & Missing Q&A states
   const [polishingField, setPolishingField] = useState<
@@ -637,14 +656,18 @@ export default function HomePage() {
       setLiveSteps((prev) => prev.map((item) => ({ ...item, status: "done" })));
       await new Promise((resolve) => window.setTimeout(resolve, 220));
 
-      savePlanToHistory({
+      const newMeta: SavedPlanMeta = {
         id: result.plan_id,
         target_role: result.target_role,
         current_match_score: result.initial_match_score,
         completed_days: 0,
         total_days: result.total_days,
         updated_at: new Date().toISOString(),
-      });
+      };
+      savePlanToHistory(newMeta);
+      if (user) {
+        void syncPlanMetaToCloud(user.id, newMeta);
+      }
       router.push(`/plan/${result.plan_id}`);
     } catch (err) {
       stopped = true;
@@ -1677,7 +1700,9 @@ export default function HomePage() {
             <div className="flex items-center gap-2 mb-4">
               <History className="h-4 w-4 text-[#6E6E73]" />
               <h2 className="text-[15px] font-semibold tracking-tight text-[#1D1D1F]">
-                Önceki Planların (Bu Tarayıcıda Kayıtlı)
+                {user
+                  ? "Önceki Planların (Bulut Hesabınla Senkronlu)"
+                  : "Önceki Planların (Bu Tarayıcıda Kayıtlı)"}
               </h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogIn, LogOut, Cloud } from "lucide-react";
 import { Logo } from "./Logo";
+import { useAuth } from "@/components/AuthProvider";
 
 const NAV_LINKS = [
   { label: "Ana Sayfa", href: "#ana-sayfa", id: "ana-sayfa" },
@@ -14,6 +15,11 @@ const NAV_LINKS = [
 export function Navbar() {
   const popoverRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>("ana-sayfa");
+  const { user, loading, isConfigured, openAuthModal, signOut } = useAuth();
+  const displayName =
+    (user?.user_metadata?.full_name as string | undefined) ||
+    user?.email?.split("@")[0] ||
+    "Hesabım";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -96,6 +102,37 @@ export function Navbar() {
             })}
           </ul>
         </nav>
+
+        {/* Desktop Auth Action */}
+        {isConfigured && !loading && (
+          <div className="hidden lg:flex items-center gap-2">
+            {user ? (
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface pl-3 pr-1.5 py-1">
+                <Cloud className="h-3.5 w-3.5 text-success shrink-0" />
+                <span className="max-w-[130px] truncate text-xs font-semibold text-ink">
+                  {displayName}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  className="inline-flex items-center gap-1 rounded-full bg-canvas hover:bg-focus-bg hover:text-focus px-2.5 py-1 text-xs font-medium text-ink-secondary transition-colors"
+                >
+                  <LogOut className="h-3 w-3" />
+                  <span>Çıkış</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openAuthModal("login")}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface hover:bg-canvas px-4 py-2 text-[0.875rem] font-semibold text-ink transition-colors"
+              >
+                <LogIn className="h-4 w-4 text-accent" />
+                <span>Giriş Yap</span>
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Mobile menu button */}
         <button

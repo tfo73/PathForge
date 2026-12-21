@@ -1,0 +1,32 @@
+name: PathForge Cloud Health Monitor
+
+on:
+  schedule:
+    # Run every 3 days at 09:00 UTC to verify Supabase Postgres & REST API health
+    - cron: "0 9 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Supabase database & REST API health
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY secret is not configured yet."
+            exit 1
+          fi
+          HTTP_CODE=$(curl -sS -o /tmp/health.json -w "%{http_code}" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_PUBLISHABLE_KEY" \
+            "${SUPABASE_URL}/rest/v1/app_health_checks?select=id,service_name,last_checked_at&limit=1")
+          echo "HTTP Status: $HTTP_CODE"
+          cat /tmp/health.json
+          echo ""
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "Supabase health check failed!"
+            exit 1
+          fi

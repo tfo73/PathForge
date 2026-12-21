@@ -1,0 +1,89 @@
+"use client";
+
+import { getSupabaseClient } from "@/lib/supabase";
+import { getSavedPlans, savePlanToHistory } from "@/lib/api";
+import type { InterviewState, PlanDetail, SavedPlanMeta } from "@/lib/types";
+
+export async function syncPlanMetaToCloud(
+  userId: string,
+  meta: SavedPlanMeta,
+  snapshot?: PlanDetail
+): Promise<void> {
+  const sb = getSupabaseClient();
+  if (!sb || !userId || !meta.id) return;
+
+  const payload: Record<string, unknown> = {
+    id: meta.id,
+    user_id: userId,
+    target_role: meta.target_role,
+    current_match_score: meta.current_match_score,
+    completed_days: meta.completed_days,
+    total_days: meta.total_days,
+  };
+  if (snapshot) {
+    payload.initial_match_score = snapshot.initial_match_score;
+    payload.plan_snapshot = snapshot;
+  }
+
+  await sb.from("user_plans").upsert(payload, { onConflict: "id" });
+}
+
+export async function fetchCloudPlans(userId: string): Promise<SavedPlanMeta[]> {
+  const sb = getSupabaseClient();
+  if (!sb || !userId) return [];
+
+  const { data, error } = await sb
+    .from("user_plans")
+    .select(
+      "id, target_role, current_match_score, completed_days, total_days, updated_at"
+    )
+    .eq("user_id", userId)
+    .order("updated_at", { ascending: false })
+    .limit(20);
+
+  if (error || !data) return [];
+
+  const cloudPlans: SavedPlanMeta[] = data.map((row) => ({
+    id: String(row.id),
+    target_role: String(row.target_role),
+    current_match_score: Number(row.current_match_score ?? 0),
+    completed_days: Number(row.completed_days ?? 0),
+    total_days: Number(row.total_days ?? 7),
+    updated_at: String(row.updated_at || new Date().toISOString()),
+  }));
+
+  // Keep local cache warm for instant offline/back navigation
+  for (const plan of cloudPlans.slice(0, 8)) {
+    savePlanToHistory(plan);
+  }
+  return cloudPlans;
+}
+
+export async function migrateGuestPlansToCloud(userId: string): Promise<void> {
+  const localPlans = getSavedPlans();
+  if (!localPlans.length) return;
+  for (const plan of localPlans) {
+    await syncPlanMetaToCloud(userId, plan);
+  }
+}
+
+export async function syncInterviewToCloud(
+  userId: string,
+  interview: InterviewState
+): Promise<void> {
+  const sb = getSupabaseClient();
+  if (!sb || !userId || !interview.id || !interview.plan_id) return;
+
+  await sb.from("user_interviews").upsert(
+    {
+      id: interview.id,
+      user_id: userId,
+      plan_id: interview.plan_id,
+      target_role: interview.target_role || "",
+      status: interview.status,
+      final_score: interview.final_score,
+      interview_snapshot: interview,
+    },
+    { onConflict: "id" }
+  );
+}

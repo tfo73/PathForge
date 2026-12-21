@@ -23,6 +23,8 @@ import Navbar from "@/components/Navbar";
 import InterviewScorecard from "@/components/InterviewScorecard";
 import RealtimeInterviewView from "@/components/RealtimeInterviewView";
 import ScorecardGeneratingView from "@/components/ScorecardGeneratingView";
+import { useAuth } from "@/components/AuthProvider";
+import { syncInterviewToCloud } from "@/lib/cloudSync";
 import {
   finishTextInterview,
   getInterview,
@@ -65,6 +67,12 @@ export default function InterviewRoomPage() {
 
   const [plan, setPlan] = useState<PlanDetail | null>(null);
   const [interview, setInterview] = useState<InterviewState | null>(null);
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user || !interview || interview.status !== "completed") return;
+    void syncInterviewToCloud(user.id, interview);
+  }, [user, interview]);
   const [interviewMode, setInterviewMode] = useState<"choose" | "voice" | "text">("choose");
   const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState(false);

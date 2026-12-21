@@ -1,0 +1,366 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import type { User } from "@supabase/supabase-js";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  X,
+  Mail,
+  Lock,
+  User as UserIcon,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+  Cloud,
+} from "lucide-react";
+import { getSupabaseClient, isSupabaseEnabled } from "@/lib/supabase";
+import { migrateGuestPlansToCloud } from "@/lib/cloudSync";
+
+interface AuthContextValue {
+  user: User | null;
+  loading: boolean;
+  isConfigured: boolean;
+  openAuthModal: (defaultTab?: "login" | "signup") => void;
+  closeAuthModal: () => void;
+  signOut: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextValue>({
+  user: null,
+  loading: false,
+  isConfigured: false,
+  openAuthModal: () => {},
+  closeAuthModal: () => {},
+  signOut: async () => {},
+});
+
+export function useAuth() {
+  return useContext(AuthContext);
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState<boolean>(isSupabaseEnabled);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [tab, setTab] = useState<"login" | "signup">("login");
+
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authInfo, setAuthInfo] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sb = getSupabaseClient();
+    if (!sb) {
+      setLoading(false);
+      return;
+    }
+
+    let mounted = true;
+    sb.auth.getUser().then(({ data }) => {
+      if (!mounted) return;
+      setUser(data.user ?? null);
+      setLoading(false);
+    });
+
+    const {
+      data: { subscription },
+    } = sb.auth.onAuthStateChange((event, session) => {
+      const nextUser = session?.user ?? null;
+      setUser(nextUser);
+      setLoading(false);
+      if (event === "SIGNED_IN" && nextUser) {
+        void migrateGuestPlansToCloud(nextUser.id);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const openAuthModal = useCallback((defaultTab: "login" | "signup" = "login") => {
+    setTab(defaultTab);
+    setAuthError(null);
+    setAuthInfo(null);
+    setModalOpen(true);
+  }, []);
+
+  const closeAuthModal = useCallback(() => {
+    setModalOpen(false);
+    setAuthError(null);
+    setAuthInfo(null);
+  }, []);
+
+  const signOut = useCallback(async () => {
+    const sb = getSupabaseClient();
+    if (!sb) return;
+    await sb.auth.signOut();
+    setUser(null);
+  }, []);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const sb = getSupabaseClient();
+    if (!sb) {
+      setAuthError("Bulut hesap servisi şu an yapılandırılmamış.");
+      return;
+    }
+
+    setSubmitting(true);
+    setAuthError(null);
+    setAuthInfo(null);
+
+    try {
+      if (tab === "login") {
+        const { data, error } = await sb.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (error) {
+          setAuthError(
+            error.message.includes("Invalid login credentials")
+              ? "E-posta veya şifre hatalı."
+              : error.message.includes("Email not confirmed")
+              ? "Lütfen önce e-posta adresine gönderilen doğrulama linkine tıkla."
+              : error.message
+          );
+          return;
+        }
+        if (data.user) {
+          await migrateGuestPlansToCloud(data.user.id);
+        }
+        setPassword("");
+        setModalOpen(false);
+      } else {
+        if (password.length < 6) {
+          setAuthError("Şifren en az 6 karakter olmalıdır.");
+          return;
+        }
+        const { data, error } = await sb.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: { full_name: fullName.trim() },
+          },
+        });
+        if (error) {
+          setAuthError(error.message);
+          return;
+        }
+        if (data.session && data.user) {
+          await sb.from("user_profiles").upsert(
+            {
+              user_id: data.user.id,
+              full_name: fullName.trim(),
+            },
+            { onConflict: "user_id" }
+          );
+          await migrateGuestPlansToCloud(data.user.id);
+          setPassword("");
+          setModalOpen(false);
+        } else {
+          setAuthInfo(
+            "Hesabın oluşturuldu! E-posta kutuna gelen doğrulama linkine tıkladıktan sonra giriş yapabilirsin."
+          );
+          setPassword("");
+        }
+      }
+    } catch {
+      setAuthError("Bağlantı hatası oluştu. Lütfen tekrar dene.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        isConfigured: isSupabaseEnabled,
+        openAuthModal,
+        closeAuthModal,
+        signOut,
+      }}
+    >
+      {children}
+
+      {/* Apple-Minimal Auth Modal */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeAuthModal}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-sm p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-3xl bg-white border border-[#E5E5EA] shadow-2xl p-6 sm:p-7 space-y-5"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF4FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A4DA2]">
+                    <Cloud className="h-3 w-3" />
+                    Bulut Senkronizasyonu
+                  </span>
+                  <h2 className="text-[22px] font-semibold tracking-tight text-[#1D1D1F]">
+                    {tab === "login" ? "PathForge'a Giriş Yap" : "Ücretsiz Hesap Oluştur"}
+                  </h2>
+                  <p className="text-[13px] text-[#6E6E73]">
+                    Yol haritaların ve mülakat karnelerin tüm cihazlarında güvenle saklanır.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeAuthModal}
+                  aria-label="Kapat"
+                  className="rounded-full p-1.5 text-[#86868B] hover:bg-[#F5F5F7] hover:text-[#1D1D1F] transition-colors"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Segmented Tab Switch */}
+              <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[#F5F5F7] p-1 border border-[#E5E5EA]/70">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab("login");
+                    setAuthError(null);
+                    setAuthInfo(null);
+                  }}
+                  className={`rounded-xl py-2 text-[13px] font-semibold transition-all ${
+                    tab === "login"
+                      ? "bg-white text-[#1D1D1F] shadow-sm"
+                      : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                  }`}
+                >
+                  Giriş Yap
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab("signup");
+                    setAuthError(null);
+                    setAuthInfo(null);
+                  }}
+                  className={`rounded-xl py-2 text-[13px] font-semibold transition-all ${
+                    tab === "signup"
+                      ? "bg-white text-[#1D1D1F] shadow-sm"
+                      : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                  }`}
+                >
+                  Kayıt Ol
+                </button>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-3.5">
+                {tab === "signup" && (
+                  <div>
+                    <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1">
+                      Ad Soyad
+                    </label>
+                    <div className="relative">
+                      <UserIcon className="h-4 w-4 text-[#86868B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder="Örn: Bora Fazlı"
+                        required
+                        className="apple-input pl-10 py-2.5 text-[14px]"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1">
+                    E-posta
+                  </label>
+                  <div className="relative">
+                    <Mail className="h-4 w-4 text-[#86868B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="ornek@mail.com"
+                      required
+                      className="apple-input pl-10 py-2.5 text-[14px]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1">
+                    Şifre
+                  </label>
+                  <div className="relative">
+                    <Lock className="h-4 w-4 text-[#86868B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="En az 6 karakter"
+                      required
+                      minLength={6}
+                      className="apple-input pl-10 py-2.5 text-[14px]"
+                    />
+                  </div>
+                </div>
+
+                {authError && (
+                  <div className="rounded-xl border border-[#B26A00]/30 bg-[#FDF4E7] px-3.5 py-2.5 text-[12.5px] text-[#B26A00] flex items-start gap-2">
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                    <span>{authError}</span>
+                  </div>
+                )}
+
+                {authInfo && (
+                  <div className="rounded-xl border border-[#2E7D5B]/30 bg-[#EBF5F0] px-3.5 py-2.5 text-[12.5px] text-[#2E7D5B] flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+                    <span>{authInfo}</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="apple-btn-primary w-full py-3 text-[14.5px]"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>İşleniyor...</span>
+                    </>
+                  ) : tab === "login" ? (
+                    "Giriş Yap"
+                  ) : (
+                    "Hesap Oluştur"
+                  )}
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </AuthContext.Provider>
+  );
+}

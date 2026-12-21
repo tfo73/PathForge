@@ -32,6 +32,8 @@ import SkillGapCard from "@/components/SkillGapCard";
 import RoadmapDayStack from "@/components/RoadmapDayStack";
 import CertificateCard from "@/components/CertificateCard";
 import RoadmapVisualOverview from "@/components/RoadmapVisualOverview";
+import { useAuth } from "@/components/AuthProvider";
+import { syncPlanMetaToCloud } from "@/lib/cloudSync";
 import {
   generatePlanRoadmap,
   getPlan,
@@ -50,6 +52,23 @@ export default function PlanDetailPage() {
 
   const [plan, setPlan] = useState<PlanDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user || !plan) return;
+    void syncPlanMetaToCloud(
+      user.id,
+      {
+        id: plan.id,
+        target_role: plan.target_role,
+        current_match_score: plan.current_match_score,
+        completed_days: plan.completed_days,
+        total_days: plan.total_days,
+        updated_at: new Date().toISOString(),
+      },
+      plan
+    );
+  }, [user, plan]);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [traceOpen, setTraceOpen] = useState(false);
