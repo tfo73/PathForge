@@ -955,27 +955,6 @@ export default function RealtimeInterviewView({
             {plan.target_role}
           </h2>
         </div>
-
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium border shrink-0 ${
-            isSpeaking
-              ? "bg-[#4C8DFF]/15 text-[#98C1FF] border-[#4C8DFF]/35"
-              : isListening
-              ? "bg-[#2E7D5B]/20 text-[#7AD9AC] border-[#2E7D5B]/35"
-              : "bg-white/10 text-white/75 border-white/15"
-          }`}
-        >
-          <span
-            className={`h-2 w-2 rounded-full ${
-              isSpeaking
-                ? "bg-[#4C8DFF] animate-pulse"
-                : isListening
-                ? "bg-[#2E7D5B] animate-pulse"
-                : "bg-white/50 animate-pulse"
-            }`}
-          />
-          {statusLabel}
-        </span>
       </div>
 
       {/* Center Stage: Gemini Live / Apple Intelligence Fluid Luminous Orb */}

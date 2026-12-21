@@ -97,19 +97,48 @@ export default function InterviewRoomPage() {
     if (!planId) return;
     let cancelled = false;
 
+    // Instant render from cached plan snapshot if navigating from /plan/[id]
+    let hadCachedPlan = false;
+    try {
+      const rawCached = window.sessionStorage.getItem(
+        `pathforge_plan_cache_${planId}`
+      );
+      if (rawCached) {
+        const parsed = JSON.parse(rawCached) as PlanDetail;
+        if (parsed && parsed.id === planId) {
+          setPlan(parsed);
+          setLoading(false);
+          hadCachedPlan = true;
+        }
+      }
+    } catch {
+      // ignore cache parse errors
+    }
+
     async function bootstrap() {
-      setLoading(true);
+      if (!hadCachedPlan) setLoading(true);
       setError(null);
       try {
-        const planData = await getPlan(planId);
+        const storedId = getInterviewIdForPlan(planId);
+        // Fetch plan and any known interview in parallel instead of sequentially
+        const [planData, preFetchedIv] = await Promise.all([
+          getPlan(planId),
+          storedId ? getInterview(storedId).catch(() => null) : Promise.resolve(null),
+        ]);
         if (cancelled) return;
         setPlan(planData);
 
-        const existingId =
-          planData.latest_interview?.id || getInterviewIdForPlan(planId);
-        if (existingId) {
+        if (preFetchedIv) {
+          setInterview(preFetchedIv);
+          setInterviewMode("text");
+          saveInterviewIdForPlan(planId, preFetchedIv.id);
+          return;
+        }
+
+        const latestId = planData.latest_interview?.id;
+        if (latestId && latestId !== storedId) {
           try {
-            const ivData = await getInterview(existingId);
+            const ivData = await getInterview(latestId);
             if (!cancelled) {
               setInterview(ivData);
               setInterviewMode("text");
@@ -121,7 +150,7 @@ export default function InterviewRoomPage() {
           }
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!cancelled && !hadCachedPlan) {
           setError(
             err instanceof Error
               ? err.message

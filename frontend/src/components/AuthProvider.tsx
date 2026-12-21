@@ -485,24 +485,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-3.5">
-                {tab === "signup" && (
-                  <div>
-                    <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1">
-                      Ad Soyad
-                    </label>
-                    <div className="relative">
-                      <UserIcon className="h-4 w-4 text-[#86868B] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="text"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Örn: Bora Fazlı"
-                        required
-                        className="apple-input pl-10 py-2.5 text-[14px]"
-                      />
-                    </div>
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {tab === "signup" && (
+                    <motion.div
+                      key="signup-fullname"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-0.5">
+                        <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1">
+                          Ad Soyad
+                        </label>
+                        <div className="relative">
+                          <UserIcon className="h-4 w-4 text-[#86868B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <input
+                            type="text"
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder="Örn: Bora Fazlı"
+                            required
+                            className="apple-input pl-10 py-2.5 text-[14px]"
+                          />
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 <div>
                   <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1">

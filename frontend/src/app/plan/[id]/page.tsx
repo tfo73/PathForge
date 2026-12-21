@@ -378,6 +378,17 @@ export default function PlanDetailPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={`/plan/${plan.id}/interview`}
+              prefetch={true}
+              onClick={() => {
+                try {
+                  window.sessionStorage.setItem(
+                    `pathforge_plan_cache_${plan.id}`,
+                    JSON.stringify(plan)
+                  );
+                } catch {
+                  // ignore storage quota errors
+                }
+              }}
               className="apple-btn-primary px-6 py-3.5 text-[15px] w-full sm:w-auto"
             >
               <MessageSquareCode className="h-4 w-4" />
