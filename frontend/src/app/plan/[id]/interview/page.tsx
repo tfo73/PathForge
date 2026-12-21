@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   Send,
@@ -61,13 +61,25 @@ const ACTION_LABELS: Record<string, string> = {
 
 export default function InterviewRoomPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const planId = params?.id || "";
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   const [plan, setPlan] = useState<PlanDetail | null>(null);
   const [interview, setInterview] = useState<InterviewState | null>(null);
-  const { user } = useAuth();
+  const { user, loading: authLoading, isConfigured, openAuthModal } = useAuth();
+
+  useEffect(() => {
+    if (!authLoading && isConfigured && !user) {
+      openAuthModal("login", {
+        reason:
+          "Adaptif mülakat odasına girmek ve mülakat karnelerini hesabına kaydetmek için giriş yap.",
+        redirectTo: `/plan/${planId}/interview`,
+      });
+      router.replace("/app");
+    }
+  }, [authLoading, isConfigured, user, openAuthModal, router, planId]);
 
   useEffect(() => {
     if (!user || !interview || interview.status !== "completed") return;

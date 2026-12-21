@@ -67,6 +67,22 @@ export async function migrateGuestPlansToCloud(userId: string): Promise<void> {
   }
 }
 
+export async function saveUserProfileInputs(
+  userId: string,
+  inputs: { githubUsername?: string; defaultTargetRole?: string }
+): Promise<void> {
+  const sb = getSupabaseClient();
+  if (!sb || !userId) return;
+  const payload: Record<string, unknown> = { user_id: userId };
+  if (typeof inputs.githubUsername === "string") {
+    payload.github_username = inputs.githubUsername.trim();
+  }
+  if (typeof inputs.defaultTargetRole === "string") {
+    payload.default_target_role = inputs.defaultTargetRole.trim();
+  }
+  await sb.from("user_profiles").upsert(payload, { onConflict: "user_id" });
+}
+
 export async function syncInterviewToCloud(
   userId: string,
   interview: InterviewState

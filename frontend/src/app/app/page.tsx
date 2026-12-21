@@ -14,6 +14,7 @@ import {
   AlertCircle,
   CheckCircle2,
   History,
+  ChevronLeft,
   ChevronRight,
   Wand2,
   Loader2,
@@ -31,7 +32,11 @@ import {
 import Navbar from "@/components/Navbar";
 import LoadingSteps, { type LiveStepState } from "@/components/LoadingSteps";
 import { useAuth } from "@/components/AuthProvider";
-import { fetchCloudPlans, syncPlanMetaToCloud } from "@/lib/cloudSync";
+import {
+  fetchCloudPlans,
+  saveUserProfileInputs,
+  syncPlanMetaToCloud,
+} from "@/lib/cloudSync";
 import {
   analyzePlanWithProgress,
   fetchJobFromUrl,
@@ -167,16 +172,17 @@ export default function HomePage() {
   const [error, setError] = useState<string | null>(null);
   const [savedPlans, setSavedPlans] = useState<SavedPlanMeta[]>([]);
   const [health, setHealth] = useState<HealthStatus | null>(null);
-  const { user } = useAuth();
+  const plansStripRef = useRef<HTMLDivElement | null>(null);
+  const { user, isConfigured: isAuthConfigured, openAuthModal } = useAuth();
 
   useEffect(() => {
     if (!user) {
-      setSavedPlans(getSavedPlans());
+      setSavedPlans([]);
       return;
     }
     let cancelled = false;
     fetchCloudPlans(user.id).then((cloud) => {
-      if (!cancelled && cloud.length > 0) {
+      if (!cancelled) {
         setSavedPlans(cloud);
       }
     });
@@ -519,6 +525,23 @@ export default function HomePage() {
       return;
     }
 
+    // Require account creation / sign-in before generating the roadmap so all CV data,
+    // progress, and interview scorecards are safely persisted to the user's cloud account.
+    if (isAuthConfigured && !user) {
+      openAuthModal("signup", {
+        reason:
+          "Girdiğin CV bilgilerinin, sana özel oluşturulacak yol haritasının, günlük ilerlemenin ve mülakat karnelerinin kaybolmaması ve tüm cihazlarından erişebilmen için ücretsiz hesabını oluştur.",
+        onSuccess: (signedInUser) => {
+          void runPlanGeneration(signedInUser.id);
+        },
+      });
+      return;
+    }
+
+    await runPlanGeneration(user?.id);
+  }
+
+  async function runPlanGeneration(activeUserId?: string) {
     const cleanGithubUser = githubUrl
       .trim()
       .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
@@ -526,6 +549,13 @@ export default function HomePage() {
     const fullGithub = cleanGithubUser
       ? `https://github.com/${cleanGithubUser}`
       : "";
+
+    if (activeUserId) {
+      void saveUserProfileInputs(activeUserId, {
+        githubUsername: cleanGithubUser,
+        defaultTargetRole: targetRole.trim(),
+      });
+    }
 
     const formData = new FormData();
     formData.append("target_role", targetRole.trim());
@@ -665,8 +695,9 @@ export default function HomePage() {
         updated_at: new Date().toISOString(),
       };
       savePlanToHistory(newMeta);
-      if (user) {
-        void syncPlanMetaToCloud(user.id, newMeta);
+      const ownerId = activeUserId || user?.id;
+      if (ownerId) {
+        void syncPlanMetaToCloud(ownerId, newMeta);
       }
       router.push(`/plan/${result.plan_id}`);
     } catch (err) {
@@ -717,6 +748,103 @@ export default function HomePage() {
       <Navbar activeSection="home" />
 
       <main className="flex-1 mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        {/* Top Cloud-Synced Previous Plans Strip (Horizontal scroll + arrows when >4 plans) */}
+        {!isGenerating && user && savedPlans.length > 0 && (
+          <motion.section
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="mb-6 apple-card p-5 sm:p-6"
+          >
+            <div className="flex items-center justify-between gap-2 mb-3.5">
+              <div className="flex items-center gap-2">
+                <History className="h-4 w-4 text-[#0A4DA2]" />
+                <h2 className="text-[15px] font-semibold tracking-tight text-[#1D1D1F]">
+                  Önceki Planların ({savedPlans.length})
+                </h2>
+              </div>
+
+              {savedPlans.length > 4 && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      plansStripRef.current?.scrollBy({
+                        left: -280,
+                        behavior: "smooth",
+                      })
+                    }
+                    aria-label="Önceki planları sola kaydır"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73] hover:text-[#1D1D1F] hover:border-[#C7C7CC] transition-colors"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      plansStripRef.current?.scrollBy({
+                        left: 280,
+                        behavior: "smooth",
+                      })
+                    }
+                    aria-label="Önceki planları sağa kaydır"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#6E6E73] hover:text-[#1D1D1F] hover:border-[#C7C7CC] transition-colors"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {savedPlans.length > 4 ? (
+              <div
+                ref={plansStripRef}
+                className="flex items-stretch gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {savedPlans.map((plan) => (
+                  <Link
+                    key={plan.id}
+                    href={`/plan/${plan.id}`}
+                    className="group shrink-0 w-[230px] flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-[#F5F5F7]/65 px-4 py-3.5 transition-all hover:bg-white hover:shadow-sm"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#0A4DA2] truncate">
+                        {plan.target_role}
+                      </p>
+                      <p className="text-[12px] text-[#6E6E73] mt-0.5">
+                        Uyum %{plan.current_match_score} • {plan.completed_days}/
+                        {plan.total_days} Gün
+                      </p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#86868B] group-hover:text-[#0A4DA2]" />
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {savedPlans.map((plan) => (
+                  <Link
+                    key={plan.id}
+                    href={`/plan/${plan.id}`}
+                    className="group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-[#F5F5F7]/65 px-4 py-3.5 transition-all hover:bg-white hover:shadow-sm"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#0A4DA2] truncate">
+                        {plan.target_role}
+                      </p>
+                      <p className="text-[12px] text-[#6E6E73] mt-0.5">
+                        Uyum %{plan.current_match_score} • {plan.completed_days}/
+                        {plan.total_days} Gün
+                      </p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#86868B] group-hover:text-[#0A4DA2]" />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </motion.section>
+        )}
+
         {health && !health.llm_configured && !isGenerating && (
           <motion.div
             initial={{ opacity: 0, y: 8 }}
@@ -1673,8 +1801,9 @@ export default function HomePage() {
             {/* Submit CTA */}
             <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-black/[0.06]">
               <p className="text-[12px] text-[#86868B]">
-                Hesap açma gerekmez. Planın benzersiz bir link ile tarayıcında
-                hatırlanır.
+                {user
+                  ? "Planın ve ilerlemen bulut hesabına otomatik olarak kaydedilir."
+                  : "Planını oluştururken ücretsiz hesabını açarak tüm bilgilerini güvenle saklayabilirsin."}
               </p>
               <motion.button
                 type="submit"
@@ -1687,45 +1816,6 @@ export default function HomePage() {
               </motion.button>
             </div>
           </motion.form>
-        )}
-
-        {/* LocalStorage Saved Plans History (max 4) */}
-        {!isGenerating && savedPlans.length > 0 && (
-          <motion.section
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.12 }}
-            className="mt-8 apple-card p-6"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <History className="h-4 w-4 text-[#6E6E73]" />
-              <h2 className="text-[15px] font-semibold tracking-tight text-[#1D1D1F]">
-                {user
-                  ? "Önceki Planların (Bulut Hesabınla Senkronlu)"
-                  : "Önceki Planların (Bu Tarayıcıda Kayıtlı)"}
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {savedPlans.slice(0, 4).map((plan) => (
-                <Link
-                  key={plan.id}
-                  href={`/plan/${plan.id}`}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-[#F5F5F7]/60 px-4 py-3.5 transition-all hover:bg-white hover:shadow-sm"
-                >
-                  <div className="min-w-0">
-                    <p className="text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#0A4DA2] truncate">
-                      {plan.target_role}
-                    </p>
-                    <p className="text-[12px] text-[#6E6E73] mt-0.5">
-                      Uyum %{plan.current_match_score} • {plan.completed_days}/
-                      {plan.total_days} Gün
-                    </p>
-                  </div>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-[#86868B] group-hover:text-[#0A4DA2]" />
-                </Link>
-              ))}
-            </div>
-          </motion.section>
         )}
       </main>
 

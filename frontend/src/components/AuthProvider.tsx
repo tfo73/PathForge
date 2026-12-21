@@ -5,9 +5,11 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -79,11 +81,20 @@ function validateSignupEmail(rawEmail: string): string | null {
   return null;
 }
 
+export interface OpenAuthModalOptions {
+  reason?: string;
+  redirectTo?: string;
+  onSuccess?: (signedInUser: User) => void;
+}
+
 interface AuthContextValue {
   user: User | null;
   loading: boolean;
   isConfigured: boolean;
-  openAuthModal: (defaultTab?: "login" | "signup") => void;
+  openAuthModal: (
+    defaultTab?: "login" | "signup",
+    options?: OpenAuthModalOptions
+  ) => void;
   closeAuthModal: () => void;
   signOut: () => Promise<void>;
 }
@@ -102,10 +113,15 @@ export function useAuth() {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState<boolean>(isSupabaseEnabled);
   const [modalOpen, setModalOpen] = useState(false);
   const [tab, setTab] = useState<"login" | "signup">("login");
+  const [modalReason, setModalReason] = useState<string | null>(null);
+
+  const redirectToRef = useRef<string | undefined>(undefined);
+  const onSuccessRef = useRef<((u: User) => void) | undefined>(undefined);
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -145,17 +161,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const openAuthModal = useCallback((defaultTab: "login" | "signup" = "login") => {
-    setTab(defaultTab);
-    setAuthError(null);
-    setAuthInfo(null);
-    setModalOpen(true);
-  }, []);
+  const openAuthModal = useCallback(
+    (
+      defaultTab: "login" | "signup" = "login",
+      options?: OpenAuthModalOptions
+    ) => {
+      setTab(defaultTab);
+      setModalReason(options?.reason || null);
+      redirectToRef.current = options?.redirectTo;
+      onSuccessRef.current = options?.onSuccess;
+      setAuthError(null);
+      setAuthInfo(null);
+      setModalOpen(true);
+    },
+    []
+  );
 
   const closeAuthModal = useCallback(() => {
     setModalOpen(false);
     setAuthError(null);
     setAuthInfo(null);
+    setModalReason(null);
+    redirectToRef.current = undefined;
+    onSuccessRef.current = undefined;
   }, []);
 
   const signOut = useCallback(async () => {
@@ -164,6 +192,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await sb.auth.signOut();
     setUser(null);
   }, []);
+
+  async function finalizeAuthSuccess(signedInUser: User) {
+    setUser(signedInUser);
+    await migrateGuestPlansToCloud(signedInUser.id);
+
+    const targetRedirect = redirectToRef.current;
+    const successCb = onSuccessRef.current;
+
+    setPassword("");
+    setModalOpen(false);
+    setModalReason(null);
+    redirectToRef.current = undefined;
+    onSuccessRef.current = undefined;
+
+    if (successCb) {
+      successCb(signedInUser);
+    } else if (targetRedirect) {
+      router.push(targetRedirect);
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -194,10 +242,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return;
         }
         if (data.user) {
-          await migrateGuestPlansToCloud(data.user.id);
+          await finalizeAuthSuccess(data.user);
         }
-        setPassword("");
-        setModalOpen(false);
       } else {
         const emailValidationError = validateSignupEmail(email);
         if (emailValidationError) {
@@ -223,10 +269,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             );
           } else if (msg.includes("rate limit")) {
             setAuthError(
-              "E-posta gönderim limiti aşıldı (Supabase ücretsiz dahili SMTP saatlik limiti). Bir süre bekle veya Supabase panelinden 'Confirm email' ayarını kapat / özel SMTP bağla."
+              "E-posta gönderim limiti aşıldı (Supabase ücretsiz dahili SMTP saatlik limiti). Bir süre bekle veya Supabase panelinden 'Confirm email' ayarını kapat."
             );
           } else if (msg.includes("already registered")) {
-            setAuthError("Bu e-posta adresiyle zaten bir hesap mevcut. Giriş Yap sekmesini kullanabilirsin.");
+            setAuthError(
+              "Bu e-posta adresiyle zaten bir hesap mevcut. Giriş Yap sekmesini kullanabilirsin."
+            );
           } else {
             setAuthError(error.message);
           }
@@ -240,9 +288,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             },
             { onConflict: "user_id" }
           );
-          await migrateGuestPlansToCloud(data.user.id);
-          setPassword("");
-          setModalOpen(false);
+          await finalizeAuthSuccess(data.user);
         } else {
           setAuthInfo(
             "Hesabın oluşturuldu! E-posta kutuna gelen doğrulama linkine tıkladıktan sonra giriş yapabilirsin."
@@ -295,10 +341,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                     Bulut Senkronizasyonu
                   </span>
                   <h2 className="text-[22px] font-semibold tracking-tight text-[#1D1D1F]">
-                    {tab === "login" ? "PathForge'a Giriş Yap" : "Ücretsiz Hesap Oluştur"}
+                    {tab === "login"
+                      ? "PathForge'a Giriş Yap"
+                      : "Ücretsiz Hesap Oluştur"}
                   </h2>
-                  <p className="text-[13px] text-[#6E6E73]">
-                    Yol haritaların ve mülakat karnelerin tüm cihazlarında güvenle saklanır.
+                  <p className="text-[13px] text-[#6E6E73] leading-relaxed">
+                    {modalReason ||
+                      "CV bilgilerin, yol haritaların ve mülakat karnelerin hesabına kaydedilir; tüm cihazlarından kaldığın yerden devam edebilirsin."}
                   </p>
                 </div>
                 <button
@@ -425,9 +474,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                       <span>İşleniyor...</span>
                     </>
                   ) : tab === "login" ? (
-                    "Giriş Yap"
+                    "Giriş Yap ve Devam Et"
                   ) : (
-                    "Hesap Oluştur"
+                    "Hesap Oluştur ve Devam Et"
                   )}
                 </button>
               </form>

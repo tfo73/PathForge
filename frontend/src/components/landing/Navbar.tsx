@@ -124,7 +124,7 @@ export function Navbar() {
             ) : (
               <button
                 type="button"
-                onClick={() => openAuthModal("login")}
+                onClick={() => openAuthModal("login", { redirectTo: "/app" })}
                 className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface hover:bg-canvas px-4 py-2 text-[0.875rem] font-semibold text-ink transition-colors"
               >
                 <LogIn className="h-4 w-4 text-accent" />

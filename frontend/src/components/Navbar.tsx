@@ -73,16 +73,16 @@ export default function Navbar({
                   <span className="hidden sm:inline">Çıkış</span>
                 </button>
               </div>
-            ) : (
+            ) : activeSection === "home" ? (
               <button
                 type="button"
-                onClick={() => openAuthModal("login")}
+                onClick={() => openAuthModal("login", { redirectTo: "/app" })}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A4DA2] hover:bg-[#083C7F] px-3.5 py-2 text-[13px] font-medium text-white shadow-sm transition-colors"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Giriş Yap</span>
               </button>
-            )
+            ) : null
           )}
         </div>
       </div>

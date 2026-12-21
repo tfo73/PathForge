@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   Copy,
@@ -48,11 +48,23 @@ import type { CompleteDayResult, PlanDetail } from "@/lib/types";
 
 export default function PlanDetailPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const planId = params?.id || "";
 
   const [plan, setPlan] = useState<PlanDetail | null>(null);
   const [loading, setLoading] = useState(true);
-  const { user } = useAuth();
+  const { user, loading: authLoading, isConfigured, openAuthModal } = useAuth();
+
+  useEffect(() => {
+    if (!authLoading && isConfigured && !user) {
+      openAuthModal("login", {
+        reason:
+          "Yol haritana ve ilerleme kayıtlarına erişebilmek için hesabına giriş yap.",
+        redirectTo: `/plan/${planId}`,
+      });
+      router.replace("/app");
+    }
+  }, [authLoading, isConfigured, user, openAuthModal, router, planId]);
 
   useEffect(() => {
     if (!user || !plan) return;
@@ -896,50 +908,6 @@ export default function PlanDetailPage() {
 
         {/* Verified Certificates */}
         <CertificateCard certificates={plan.certificates} />
-
-        {/* Collapsible Agent Execution Trace */}
-        {plan.agent_trace && plan.agent_trace.length > 0 && (
-          <section className="apple-card-sm overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setTraceOpen((prev) => !prev)}
-              className="flex w-full items-center justify-between px-6 py-4 text-left hover:bg-[#F5F5F7]/60 transition-colors"
-            >
-              <div className="flex items-center gap-2.5">
-                <Cpu className="h-4 w-4 text-[#0A4DA2]" />
-                <span className="text-[14px] font-semibold text-[#1D1D1F]">
-                  Agent Çok Adımlı İşlem İzleği ({plan.agent_trace.length} Araç
-                  Çalıştırıldı)
-                </span>
-              </div>
-              <ChevronDown
-                className={`h-4 w-4 text-[#6E6E73] transition-transform ${
-                  traceOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-            {traceOpen && (
-              <div className="px-6 pb-5 pt-1 border-t border-[#E5E5EA]/70 space-y-2.5">
-                {plan.agent_trace.map((step, i) => (
-                  <div
-                    key={step.tool + i}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-xl bg-[#F5F5F7] px-4 py-3 text-[13px]"
-                  >
-                    <div>
-                      <span className="font-mono text-[12px] font-semibold text-[#0A4DA2] mr-2">
-                        {i + 1}. {step.tool}
-                      </span>
-                      <span className="text-[#1D1D1F]">{step.summary}</span>
-                    </div>
-                    <span className="text-[12px] text-[#86868B] shrink-0">
-                      {(step.duration_ms / 1000).toFixed(2)}s
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-        )}
       </main>
     </div>
   );
