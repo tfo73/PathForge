@@ -68,10 +68,10 @@ export default function InterviewRoomPage() {
 
   const [plan, setPlan] = useState<PlanDetail | null>(null);
   const [interview, setInterview] = useState<InterviewState | null>(null);
-  const { user, loading: authLoading, isConfigured, openAuthModal } = useAuth();
+  const { user, loading: authLoading, signingOut, isConfigured, openAuthModal } = useAuth();
 
   useEffect(() => {
-    if (!authLoading && isConfigured && !user) {
+    if (!authLoading && !signingOut && isConfigured && !user) {
       openAuthModal("login", {
         reason:
           "Adaptif mülakat odasına girmek ve mülakat karnelerini hesabına kaydetmek için giriş yap.",
@@ -79,7 +79,7 @@ export default function InterviewRoomPage() {
       });
       router.replace("/app");
     }
-  }, [authLoading, isConfigured, user, openAuthModal, router, planId]);
+  }, [authLoading, signingOut, isConfigured, user, openAuthModal, router, planId]);
 
   useEffect(() => {
     if (!user || !interview || interview.status !== "completed") return;

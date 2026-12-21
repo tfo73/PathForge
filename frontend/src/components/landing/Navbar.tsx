@@ -107,14 +107,14 @@ export function Navbar() {
         {isConfigured && !loading && (
           <div className="hidden lg:flex items-center gap-2">
             {user ? (
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface pl-3.5 pr-1.5 py-1">
-                <span className="max-w-[130px] truncate text-xs font-semibold text-ink">
+              <div className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-surface pl-3.5 pr-1.5">
+                <span className="max-w-[130px] truncate text-[0.875rem] font-semibold text-ink">
                   {displayName}
                 </span>
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  className="inline-flex items-center gap-1 rounded-full bg-canvas hover:bg-focus-bg hover:text-focus px-2.5 py-1 text-xs font-medium text-ink-secondary transition-colors"
+                  className="inline-flex h-7 items-center gap-1 rounded-full bg-canvas hover:bg-focus-bg hover:text-focus px-2.5 text-xs font-medium text-ink-secondary transition-colors"
                 >
                   <LogOut className="h-3 w-3" />
                   <span>Çıkış</span>
@@ -124,7 +124,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => openAuthModal("login", { redirectTo: "/app" })}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface hover:bg-canvas px-4 py-2 text-[0.875rem] font-semibold text-ink transition-colors"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface hover:bg-canvas px-4 text-[0.875rem] font-semibold text-ink transition-colors"
               >
                 <LogIn className="h-4 w-4 text-accent" />
                 <span>Giriş Yap</span>

@@ -53,7 +53,7 @@ export default function PlanDetailPage() {
 
   const [plan, setPlan] = useState<PlanDetail | null>(null);
   const [loading, setLoading] = useState(true);
-  const { user, loading: authLoading, isConfigured, openAuthModal } = useAuth();
+  const { user, loading: authLoading, signingOut, isConfigured, openAuthModal } = useAuth();
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -62,7 +62,7 @@ export default function PlanDetailPage() {
   }, [planId]);
 
   useEffect(() => {
-    if (!authLoading && isConfigured && !user) {
+    if (!authLoading && !signingOut && isConfigured && !user) {
       openAuthModal("login", {
         reason:
           "Yol haritana ve ilerleme kayıtlarına erişebilmek için hesabına giriş yap.",
@@ -70,7 +70,7 @@ export default function PlanDetailPage() {
       });
       router.replace("/app");
     }
-  }, [authLoading, isConfigured, user, openAuthModal, router, planId]);
+  }, [authLoading, signingOut, isConfigured, user, openAuthModal, router, planId]);
 
   useEffect(() => {
     if (!user || !plan) return;
@@ -253,36 +253,17 @@ export default function PlanDetailPage() {
         planId={plan.id}
         activeSection="plan"
         rightSlot={
-          <div className="flex items-center gap-2">
-            {plan.days.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setShowCalendarPanel((prev) => !prev)}
-                className="apple-btn-secondary text-[13px] py-2 px-3"
-                title="Tüm yol haritasını Google Takvim'e aktar"
-              >
-                <CalendarPlus className="h-3.5 w-3.5 text-[#0A4DA2]" />
-                <span className="hidden sm:inline">Google Takvim&apos;e Ekle</span>
-              </button>
-            )}
+          plan.days.length > 0 ? (
             <button
               type="button"
-              onClick={handleCopyLink}
+              onClick={() => setShowCalendarPanel((prev) => !prev)}
               className="apple-btn-secondary text-[13px] py-2 px-3"
+              title="Tüm yol haritasını Google Takvim'e aktar"
             >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[#2E7D5B]" />
-                  <span>Kopyalandı</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Linki Kopyala</span>
-                </>
-              )}
+              <CalendarPlus className="h-3.5 w-3.5 text-[#0A4DA2]" />
+              <span className="hidden sm:inline">Google Takvim&apos;e Ekle</span>
             </button>
-          </div>
+          ) : null
         }
       />
 
@@ -395,24 +376,6 @@ export default function PlanDetailPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="apple-btn-secondary sm:hidden text-[14px]"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4 text-[#2E7D5B]" />
-                  Kopyalandı
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" />
-                  Linki Kopyala
-                </>
-              )}
-            </button>
-
             <Link
               href={`/plan/${plan.id}/interview`}
               className="apple-btn-primary px-6 py-3.5 text-[15px] w-full sm:w-auto"

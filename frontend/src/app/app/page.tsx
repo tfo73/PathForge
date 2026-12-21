@@ -764,7 +764,7 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              {savedPlans.length > 4 && (
+              {savedPlans.length > 3 && (
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
@@ -796,52 +796,29 @@ export default function HomePage() {
               )}
             </div>
 
-            {savedPlans.length > 4 ? (
-              <div
-                ref={plansStripRef}
-                className="flex items-stretch gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {savedPlans.map((plan) => (
-                  <Link
-                    key={plan.id}
-                    href={`/plan/${plan.id}`}
-                    className="group shrink-0 w-[230px] flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-[#F5F5F7]/65 px-4 py-3.5 transition-all hover:bg-white hover:shadow-sm"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#0A4DA2] truncate">
-                        {plan.target_role}
-                      </p>
-                      <p className="text-[12px] text-[#6E6E73] mt-0.5">
-                        Uyum %{plan.current_match_score} • {plan.completed_days}/
-                        {plan.total_days} Gün
-                      </p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[#86868B] group-hover:text-[#0A4DA2]" />
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {savedPlans.map((plan) => (
-                  <Link
-                    key={plan.id}
-                    href={`/plan/${plan.id}`}
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-[#F5F5F7]/65 px-4 py-3.5 transition-all hover:bg-white hover:shadow-sm"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#0A4DA2] truncate">
-                        {plan.target_role}
-                      </p>
-                      <p className="text-[12px] text-[#6E6E73] mt-0.5">
-                        Uyum %{plan.current_match_score} • {plan.completed_days}/
-                        {plan.total_days} Gün
-                      </p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[#86868B] group-hover:text-[#0A4DA2]" />
-                  </Link>
-                ))}
-              </div>
-            )}
+            <div
+              ref={plansStripRef}
+              className="flex items-stretch gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {savedPlans.map((plan) => (
+                <Link
+                  key={plan.id}
+                  href={`/plan/${plan.id}`}
+                  className="group shrink-0 w-[235px] flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-[#F5F5F7]/65 px-4 py-3.5 transition-all hover:bg-white hover:shadow-sm"
+                >
+                  <div className="min-w-0">
+                    <p className="text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#0A4DA2] truncate">
+                      {plan.target_role}
+                    </p>
+                    <p className="text-[12px] text-[#6E6E73] mt-0.5">
+                      Uyum %{plan.current_match_score} • {plan.completed_days}/
+                      {plan.total_days} Gün
+                    </p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-[#86868B] group-hover:text-[#0A4DA2]" />
+                </Link>
+              ))}
+            </div>
           </motion.section>
         )}
 

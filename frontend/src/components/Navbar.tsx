@@ -58,15 +58,15 @@ export default function Navbar({
 
           {isConfigured && !loading && (
             user ? (
-              <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7]/80 pl-3 pr-1.5 py-1">
-                <span className="hidden md:inline max-w-[120px] truncate text-[12.5px] font-medium text-[#1D1D1F]">
+              <div className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7]/80 pl-3 pr-1.5">
+                <span className="hidden md:inline max-w-[120px] truncate text-[13px] font-medium text-[#1D1D1F]">
                   {displayName}
                 </span>
                 <button
                   type="button"
                   onClick={() => void signOut()}
                   title="Çıkış Yap"
-                  className="inline-flex items-center gap-1 rounded-lg bg-white hover:bg-[#FDF4E7] hover:text-[#B26A00] border border-[#E5E5EA] px-2 py-1 text-[12px] font-medium text-[#6E6E73] transition-colors"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg bg-white hover:bg-[#FDF4E7] hover:text-[#B26A00] border border-[#E5E5EA] px-2.5 text-[12px] font-medium text-[#6E6E73] transition-colors"
                 >
                   <LogOut className="h-3 w-3" />
                   <span className="hidden sm:inline">Çıkış</span>
@@ -76,7 +76,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => openAuthModal("login", { redirectTo: "/app" })}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A4DA2] hover:bg-[#083C7F] px-3.5 py-2 text-[13px] font-medium text-white shadow-sm transition-colors"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0A4DA2] hover:bg-[#083C7F] px-3.5 text-[13px] font-medium text-white shadow-sm transition-colors"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Giriş Yap</span>
