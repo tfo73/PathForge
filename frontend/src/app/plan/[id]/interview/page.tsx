@@ -97,8 +97,10 @@ export default function InterviewRoomPage() {
     if (!planId) return;
     let cancelled = false;
 
-    // Instant render from cached plan + interview snapshot (eliminates chooser -> chat flicker!)
+    // Instant render from cached plan + interview snapshot (NEVER flash chooser if an interview already exists!)
     let hadCachedPlan = false;
+    let hadCachedIv = false;
+    let planHasExistingInterview = false;
     try {
       const rawCached = window.sessionStorage.getItem(
         `pathforge_plan_cache_${planId}`
@@ -108,6 +110,7 @@ export default function InterviewRoomPage() {
         if (parsed && parsed.id === planId) {
           setPlan(parsed);
           hadCachedPlan = true;
+          planHasExistingInterview = Boolean(parsed.latest_interview?.id);
         }
       }
       const rawIv = window.sessionStorage.getItem(
@@ -118,9 +121,13 @@ export default function InterviewRoomPage() {
         if (parsedIv && parsedIv.plan_id === planId) {
           setInterview(parsedIv);
           setInterviewMode("text");
+          hadCachedIv = true;
         }
       }
-      if (hadCachedPlan) {
+      const hasKnownIvId =
+        planHasExistingInterview || Boolean(getInterviewIdForPlan(planId));
+      // Only unlock UI immediately if we already have the interview cached OR there is no existing interview
+      if (hadCachedPlan && (hadCachedIv || !hasKnownIvId)) {
         setLoading(false);
       }
     } catch {
@@ -128,10 +135,12 @@ export default function InterviewRoomPage() {
     }
 
     async function bootstrap() {
-      if (!hadCachedPlan) setLoading(true);
+      const storedId = getInterviewIdForPlan(planId);
+      const needsBlockingFetch =
+        !hadCachedPlan || (!hadCachedIv && (planHasExistingInterview || Boolean(storedId)));
+      if (needsBlockingFetch) setLoading(true);
       setError(null);
       try {
-        const storedId = getInterviewIdForPlan(planId);
         // Fetch plan and any known interview in parallel instead of sequentially
         const [planData, preFetchedIv] = await Promise.all([
           getPlan(planId),
