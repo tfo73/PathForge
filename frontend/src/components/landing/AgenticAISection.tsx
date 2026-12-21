@@ -74,33 +74,17 @@ export function AgenticAISection() {
       className="scroll-mt-[5.5rem] border-t border-border bg-canvas py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-accent">
-              <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Agentic AI Mimarisi</span>
-            </span>
-            <h2
-              id="agentic-ai-baslik"
-              className="mt-4 text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] font-bold tracking-[-0.03em] text-ink"
-            >
-              Sadece cevap vermez. Senin için harekete geçer.
-            </h2>
-            <p className="mt-3 text-[1rem] leading-relaxed text-ink-secondary">
-              PathForge yapay zekâ ajanı tek bir sohbet yanıtı üretmek yerine, beş uzman
-              aracı sırayla çalıştırarak sana özel gelişim sistemini kurar.
-            </p>
-          </div>
-
-          <div className="inline-flex items-center gap-2 self-start rounded-full border border-border bg-surface px-3.5 py-2 text-xs font-medium text-ink-secondary lg:self-auto">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            <span>
-              Aktif Araç:{" "}
-              <strong className="font-semibold text-ink">
-                {AGENT_TOOLS[activeIndex].toolName}
-              </strong>
-            </span>
-          </div>
+        <div className="max-w-2xl">
+          <h2
+            id="agentic-ai-baslik"
+            className="text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] font-bold tracking-[-0.03em] text-ink"
+          >
+            Sadece cevap vermez. Senin için harekete geçer.
+          </h2>
+          <p className="mt-3 text-[1rem] leading-relaxed text-ink-secondary">
+            PathForge yapay zekâ ajanı tek bir sohbet yanıtı üretmek yerine, beş uzman
+            aracı sırayla çalıştırarak sana özel gelişim sistemini kurar.
+          </p>
         </div>
 
         {/* 5-stage animated tool pipeline */}

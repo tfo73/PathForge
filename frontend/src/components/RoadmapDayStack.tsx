@@ -49,15 +49,17 @@ export default function RoadmapDayStack({
   const [isDragging, setIsDragging] = useState(false);
 
   const safeIndex = Math.min(Math.max(activeIndex, 0), Math.max(0, days.length - 1));
+  const hasInteractedRef = useRef(false);
 
   useEffect(() => {
+    // Only scroll the pill strip horizontally after user interacts — never yank the page down on initial load!
+    if (!hasInteractedRef.current) return;
     const activePill = pillRefs.current[safeIndex];
-    if (activePill) {
-      activePill.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
+    const strip = stripRef.current;
+    if (activePill && strip) {
+      const targetLeft =
+        activePill.offsetLeft - strip.clientWidth / 2 + activePill.clientWidth / 2;
+      strip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
     }
   }, [safeIndex]);
 
@@ -70,6 +72,7 @@ export default function RoadmapDayStack({
   function goToIndex(nextIdx: number) {
     const clamped = Math.min(Math.max(nextIdx, 0), days.length - 1);
     if (clamped === safeIndex) return;
+    hasInteractedRef.current = true;
     setDirection(clamped > safeIndex ? 1 : -1);
     setActiveIndex(clamped);
   }

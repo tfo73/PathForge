@@ -280,6 +280,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }
           return;
         }
+        // Supabase returns a user with empty identities[] when email is already registered
+        if (
+          data.user &&
+          Array.isArray(data.user.identities) &&
+          data.user.identities.length === 0
+        ) {
+          setAuthError(
+            "Bu e-posta adresiyle zaten kayıtlı bir hesap var. Giriş Yap sekmesinden devam edebilirsin."
+          );
+          return;
+        }
         if (data.session && data.user) {
           await sb.from("user_profiles").upsert(
             {
@@ -291,7 +302,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           await finalizeAuthSuccess(data.user);
         } else {
           setAuthInfo(
-            "Hesabın oluşturuldu! E-posta kutuna gelen doğrulama linkine tıkladıktan sonra giriş yapabilirsin."
+            "Hesabın oluşturuldu! Eğer e-posta doğrulama açıksa kutundaki linke tıkla; doğrudan giriş için Supabase panelinden 'Confirm email' ayarını kapatabilirsin."
           );
           setPassword("");
         }

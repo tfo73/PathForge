@@ -37,12 +37,9 @@ export function AboutSection() {
           className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12"
         >
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-accent">
-              Hakkında
-            </span>
             <h2
               id="hakkinda-baslik"
-              className="mt-4 text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] font-bold tracking-[-0.03em] text-ink"
+              className="text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] font-bold tracking-[-0.03em] text-ink"
             >
               Potansiyeli somut bir kariyer planına dönüştürmek için tasarlandı.
             </h2>

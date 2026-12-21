@@ -58,8 +58,7 @@ export default function Navbar({
 
           {isConfigured && !loading && (
             user ? (
-              <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7]/80 pl-2.5 pr-1.5 py-1">
-                <Cloud className="h-3.5 w-3.5 text-[#2E7D5B] shrink-0" />
+              <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7]/80 pl-3 pr-1.5 py-1">
                 <span className="hidden md:inline max-w-[120px] truncate text-[12.5px] font-medium text-[#1D1D1F]">
                   {displayName}
                 </span>

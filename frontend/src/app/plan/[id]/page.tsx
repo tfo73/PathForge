@@ -56,6 +56,12 @@ export default function PlanDetailPage() {
   const { user, loading: authLoading, isConfigured, openAuthModal } = useAuth();
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [planId]);
+
+  useEffect(() => {
     if (!authLoading && isConfigured && !user) {
       openAuthModal("login", {
         reason:

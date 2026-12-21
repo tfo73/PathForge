@@ -45,12 +45,9 @@ export function HowItWorksSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-accent">
-            Nasıl Çalışır?
-          </span>
           <h2
             id="nasil-calisir-baslik"
-            className="mt-4 text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] font-bold tracking-[-0.03em] text-ink"
+            className="text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] font-bold tracking-[-0.03em] text-ink"
           >
             Beş aşamada hedefine yaklaş.
           </h2>

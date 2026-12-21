@@ -107,8 +107,7 @@ export function Navbar() {
         {isConfigured && !loading && (
           <div className="hidden lg:flex items-center gap-2">
             {user ? (
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface pl-3 pr-1.5 py-1">
-                <Cloud className="h-3.5 w-3.5 text-success shrink-0" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface pl-3.5 pr-1.5 py-1">
                 <span className="max-w-[130px] truncate text-xs font-semibold text-ink">
                   {displayName}
                 </span>

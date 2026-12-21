@@ -35,12 +35,9 @@ export function AdaptiveInterviewSection() {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Explanation Column */}
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-accent">
-              Adaptif Mülakat
-            </span>
             <h2
               id="adaptif-mulakat-baslik"
-              className="mt-4 text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] font-bold tracking-[-0.03em] text-ink"
+              className="text-[clamp(1.75rem,1.25rem+1.8vw,2.5rem)] font-bold tracking-[-0.03em] text-ink"
             >
               Gerçek potansiyelini test et.
             </h2>
@@ -77,14 +74,9 @@ export function AdaptiveInterviewSection() {
             <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_16px_44px_rgba(29,29,31,0.06)]">
               {/* Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-canvas/70 px-5 py-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-accent text-surface">
-                    <Bot className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                  <span className="text-xs font-bold text-ink">
-                    Adaptif Mülakat Oturumu
-                  </span>
-                </div>
+                <span className="text-xs font-bold text-ink">
+                  Adaptif Mülakat Oturumu
+                </span>
                 <div className="flex items-center gap-2">
                   <span className="rounded-full bg-info-bg px-2.5 py-0.5 text-[11px] font-semibold text-accent">
                     Mevcut Zorluk: Orta
@@ -94,13 +86,7 @@ export function AdaptiveInterviewSection() {
 
               <div className="space-y-4 p-5 sm:p-6">
                 {/* 1. AI Question */}
-                <div className="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-info-bg text-accent"
-                  >
-                    <Bot className="h-4 w-4" />
-                  </span>
+                <div className="flex items-start">
                   <div className="flex-1 rounded-2xl rounded-tl-sm border border-border bg-canvas/65 p-4">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
                       Soru 2 • Sistem Tasarımı & Performans
@@ -116,7 +102,7 @@ export function AdaptiveInterviewSection() {
                 {showHint && (
                   <div
                     role="note"
-                    className="ml-11 rounded-xl border border-focus/20 bg-focus-bg px-4 py-3 text-xs leading-relaxed text-ink"
+                    className="rounded-xl border border-focus/20 bg-focus-bg px-4 py-3 text-xs leading-relaxed text-ink"
                   >
                     <span className="font-semibold text-focus">İpucu: </span>
                     Yanıtında p95/p99 gecikme dağılımı, veritabanı sorgu süreleri, önbellek
@@ -125,8 +111,8 @@ export function AdaptiveInterviewSection() {
                 )}
 
                 {/* 2. User Answer */}
-                <div className="flex items-start justify-end gap-3">
-                  <div className="max-w-[88%] rounded-2xl rounded-tr-sm border border-accent/15 bg-info-bg/75 p-4">
+                <div className="flex items-start justify-end">
+                  <div className="max-w-[90%] rounded-2xl rounded-tr-sm border border-accent/15 bg-info-bg/75 p-4">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
                       {isRetrying ? "Yeni Yanıt Taslağı (Tekrar Deneme)" : "Aday Yanıtı"}
                     </p>
@@ -136,12 +122,6 @@ export function AdaptiveInterviewSection() {
                         : "Öncelikle APM üzerinden p95 ve p99 gecikme değerlerini kontrol ederim. Ardından veritabanı yavaş sorgu kayıtlarına, önbellek isabet oranına ve bağlantı havuzu kullanımına bakarak darboğazın kaynağını izole ederim."}
                     </p>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-surface"
-                  >
-                    <User className="h-4 w-4" />
-                  </span>
                 </div>
 
                 {/* 3. AI Evaluation & Next Difficulty */}

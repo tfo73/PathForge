@@ -27,14 +27,8 @@ export function HeroSection() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5"
         >
-          {/* Small Label */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold tracking-wide text-ink-secondary shadow-[0_1px_2px_rgba(29,29,31,0.03)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            <span>Kariyer Gelişim Platformu</span>
-          </div>
-
           {/* Main Headline */}
-          <h1 className="mt-6 text-[clamp(2.5rem,1.4rem+3.4vw,4.25rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink">
+          <h1 className="text-[clamp(2.5rem,1.4rem+3.4vw,4.25rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink">
             Potansiyelinden{" "}
             <span className="text-accent">geleceğine.</span>
           </h1>
