@@ -236,13 +236,9 @@ export default function HomePage() {
   }, [cvFile]);
 
   useEffect(() => {
-    setSavedPlans(getSavedPlans());
     getHealth()
       .then((h) => setHealth(h))
       .catch(() => setHealth(null));
-    getDemoProfiles()
-      .then((profiles) => setDemoProfiles(profiles))
-      .catch(() => {});
   }, []);
 
   async function handleLoadDemo() {
