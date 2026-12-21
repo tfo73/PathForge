@@ -76,7 +76,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => openAuthModal("login", { redirectTo: "/app" })}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#0A4DA2] hover:bg-[#083C7F] px-4.5 text-[14.5px] font-medium text-white shadow-sm transition-colors"
+                className="inline-flex h-11 shrink-0 whitespace-nowrap items-center gap-2 rounded-xl bg-[#0A4DA2] hover:bg-[#083C7F] px-5 text-[14.5px] font-medium text-white shadow-sm transition-colors"
               >
                 <LogIn className="h-4 w-4" />
                 <span>Giriş Yap</span>
