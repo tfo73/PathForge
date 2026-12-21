@@ -1,7 +1,7 @@
 # PathForge — Potansiyelinden Geleceğine (Otonom Kariyer Yol Haritası & Adaptif Mülakat Agent'ı)
 
 - **Takım Numarası:** Group 10 (Takım 4)
-- **Takım Üyeleri:** Bora Fazlı, Caner Bayoglu, Meltem Yegin
+- **Takım Üyeleri:** Bora Fazlı, Caner Bayoldu, Meltem Yegin
 - **Canlı Uygulama URL:** https://group10.gdgoncampusyu.com
 - **Sunum / Slayt Linki (varsa):** https://docs.google.com/presentation/d/1gPiGlL3R_sO9IServdfJuEcUSoTS4cnF/edit?usp=sharing&ouid=117495591283570135960&rtpof=true&sd=true
 
