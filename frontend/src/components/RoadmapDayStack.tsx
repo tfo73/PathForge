@@ -164,7 +164,7 @@ export default function RoadmapDayStack({
                   >
                     {d.is_completed && !isCurrent && (
                       <Check
-                        className="absolute top-1.5 left-1/2 -translate-x-1/2 h-2.5 w-2.5"
+                        className="absolute top-1 left-1/2 -translate-x-1/2 h-3.5 w-3.5"
                         strokeWidth={2.75}
                       />
                     )}
